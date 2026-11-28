@@ -267,8 +267,8 @@ npx mcp-fetch-server --http --host 127.0.0.1 --port 3000</code></pre>
               </div>
               <div class="terminal-panel" data-tab-panel="cli">
                 <pre><code># Run directly with npx or install globally with: npm install -g mcp-fetch-server
-npx mcp-fetch readable https://example.com
-npx mcp-fetch transcript 'https://www.youtube.com/watch?v=jNQXAC9IVRw' --lang en</code></pre>
+npx -p mcp-fetch-server mcp-fetch readable https://example.com
+npx -p mcp-fetch-server mcp-fetch transcript 'https://www.youtube.com/watch?v=jNQXAC9IVRw' --lang en</code></pre>
               </div>
             </div>
           </div>
@@ -672,7 +672,7 @@ mcp-fetch json https://api.example.com/data --proxy socks5://127.0.0.1:1080</cod
               </div>
               <p class="callout-text">
                 Every request, redirect hop, DNS resolution, decompression stream, and MCP tool invocation enforces
-                explicit fail-closed invariants with zero escape hatches for untrusted AI callers.
+                explicit fail-closed invariants with zero escape hatches for untrusted Agents.
               </p>
             </div>
             <a
@@ -731,8 +731,8 @@ mcp-fetch json https://api.example.com/data --proxy socks5://127.0.0.1:1080</cod
             <div class="spec-row">
               <span class="spec-key">Trust Boundary</span>
               <span class="spec-desc"
-                >MCP tool callers can never supply or override proxy routing — only Operator environment variables
-                configure MCP proxies.</span
+                >An Agent calling an MCP tool can never supply or override proxy routing — only Operator environment
+                variables configure MCP proxies.</span
               >
               <span class="spec-tag">Operator-only</span>
             </div>

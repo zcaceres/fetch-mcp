@@ -37,7 +37,7 @@ npx mcp-fetch-server --http --host 127.0.0.1 --port 3000
 ### Local CLI (`mcp-fetch`)
 
 ```bash
-npx mcp-fetch <command> <url> [flags]
+npx -p mcp-fetch-server mcp-fetch <command> <url> [flags]
 # Or install globally:
 npm install -g mcp-fetch-server
 mcp-fetch readable https://example.com/blog/post
@@ -67,7 +67,7 @@ All tools conform to MCP `2025-11-25` (Anthropic, Google Gemini, OpenAI compatib
 
 - Unknown tool names on `tools/call` and unrecognized `cursor` values on `tools/list` return JSON-RPC `-32602` (`InvalidParams`).
 - Argument validation errors — including any unexpected property such as a caller-supplied `proxy` key — and domain/transport/SSRF errors return `CallToolResult` with `isError: true`.
-- MCP tool callers can never supply or override proxy routing (Operator environment variables only).
+- An Agent calling an MCP tool can never supply or override proxy routing (Operator environment variables only).
 
 ## Local CLI (`mcp-fetch`)
 
@@ -81,7 +81,7 @@ Flags:
 - `--lang <code>`: Caption language code (valid only with `transcript`; rejected on web subcommands; default `en`).
 - `--help` / `--version`: Print help or version (`2.0.0`).
 
-## Environment Variables (Operator Policy)
+## Environment Variables (Operator Limits & Proxy Policy)
 
 `mcp-fetch-server` validates `DEFAULT_LIMIT` and `MAX_RESPONSE_BYTES` fail-fast at startup (writing to `stderr` and exiting `1` if invalid).
 
@@ -99,7 +99,7 @@ Flags:
 - **I3 (YouTube Isolation):** `fetch_transcript` / `mcp-fetch transcript` allows only allowlisted YouTube hosts (`youtube.com`, `www.youtube.com`, `m.youtube.com`, `music.youtube.com`, `youtu.be`), validates `lang` strictly, passes `--` sentinel to `yt-dlp`, and never swallows validation/SSRF errors into fallback.
 - **I4 (Cross-Origin Header Hygiene):** Strips `Authorization`, `Cookie`, and `Proxy-Authorization` across cross-origin redirects and cross-origin YouTube caption URLs; rejects CR/LF and invalid header characters.
 - **I5 (Resource Safety):** Enforces `MAX_RESPONSE_BYTES` across `Content-Length`, wire bytes, decompressed `gzip`/`deflate`/`br` streams, and `yt-dlp` subtitle files; rejects binary `Content-Type` responses; `30s` single-attempt timeout.
-- **I6 (Operator Proxy Trust Boundary):** MCP tool callers can never supply or override proxy routing.
+- **I6 (Operator Proxy Trust Boundary):** An Agent calling an MCP tool can never supply or override proxy routing.
 - **I7 (Secret Redaction):** Proxy credentials are always redacted from error messages, CLI `stderr`, MCP tool results, and diagnostic output.
 
 ## Breaking Changes in v2.0.0

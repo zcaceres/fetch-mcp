@@ -26,6 +26,8 @@
 
   // Copy-to-clipboard buttons
   for (const btn of document.querySelectorAll('[data-copy-block]')) {
+    const defaultLabel = btn.textContent || 'Copy';
+    let resetTimer;
     btn.addEventListener('click', async () => {
       const container = btn.closest('.terminal-block');
       if (!container) return;
@@ -34,11 +36,11 @@
       const text = activePanel.textContent || '';
       try {
         await navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
+        window.clearTimeout(resetTimer);
         btn.textContent = 'Copied!';
         btn.classList.add('is-copied');
-        window.setTimeout(() => {
-          btn.textContent = orig;
+        resetTimer = window.setTimeout(() => {
+          btn.textContent = defaultLabel;
           btn.classList.remove('is-copied');
         }, 1600);
       } catch {
@@ -100,13 +102,21 @@
   };
 
   if ('IntersectionObserver' in window && sections.length > 0) {
+    const visibleSections = new Set();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target.id) {
-          setActive(visible[0].target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleSections.add(entry.target);
+          } else {
+            visibleSections.delete(entry.target);
+          }
+        }
+        const ordered = Array.from(visibleSections).sort(
+          (a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top,
+        );
+        if (ordered[0]?.id) {
+          setActive(ordered[0].id);
         }
       },
       { rootMargin: '-88px 0px -65% 0px', threshold: 0 },

@@ -30,7 +30,7 @@
 
 ## MCP Tools
 
-All six tools conform to MCP `2025-11-25`, carry read-only annotations (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true`), enforce strict `additionalProperties: false`, and accept the following common parameters (proxy routing for MCP is strictly Operator-configured via environment variables and can never be supplied by a tool caller):
+All six tools conform to MCP `2025-11-25`, carry read-only annotations (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true`), enforce strict `additionalProperties: false`, and accept the following common parameters (proxy routing for MCP is strictly Operator-configured via environment variables and can never be supplied by an Agent):
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -88,7 +88,7 @@ npx @modelcontextprotocol/inspector --url http://127.0.0.1:3000/mcp
 ### As a CLI
 
 ```bash
-npx mcp-fetch <command> <url> [flags]
+npx -p mcp-fetch-server mcp-fetch <command> <url> [flags]
 ```
 
 Or install globally:
@@ -179,7 +179,7 @@ Example with custom limits and an Operator proxy:
 ## Security & Reliability
 
 - **SSRF Protection:** Restricts all requests and redirect hops to `http:`/`https:`, blocks `localhost`/`*.localhost` and all IANA-reserved IPv4/IPv6 ranges (including IPv4-mapped IPv6 and multicast), fails closed on malformed IPs or DNS failures, pins validated DNS records directly to sockets on direct connections to prevent DNS rebinding, and delegates public hostname DNS to the proxy when proxied.
-- **MCP Transport & Trust Boundary:** MCP tool callers can never supply or override proxy routing (`additionalProperties: false` rejects unexpected parameters such as a smuggled `proxy` key before any network I/O); Streamable HTTP defaults to `127.0.0.1` and validates `Host` and `Origin` headers to block localhost DNS rebinding.
+- **MCP Transport & Trust Boundary:** An Agent calling an MCP tool can never supply or override proxy routing (`additionalProperties: false` rejects unexpected parameters such as a smuggled `proxy` key before any network I/O); Streamable HTTP defaults to `127.0.0.1` and validates `Host` and `Origin` headers to block localhost DNS rebinding.
 - **Header & Redirect Hygiene:** Strips `Authorization`, `Cookie`, and `Proxy-Authorization` across cross-origin redirects and cross-origin YouTube caption URLs, caps redirects at 10 hops, rejects CR/LF and invalid header characters, and redacts proxy credentials from all error and diagnostic output.
 - **Resource Safety:** Enforces `MAX_RESPONSE_BYTES` across declared `Content-Length`, streaming wire bytes, decompressed `gzip`/`deflate`/`br` streams, and `yt-dlp` subtitle files; rejects clearly binary `Content-Type` responses; enforces a `30s` single-attempt timeout.
 - **YouTube Isolation:** Restricts `fetch_transcript` / `mcp-fetch transcript` to allowlisted YouTube hosts, validates `lang` codes strictly, passes `--` end-of-options sentinel to `yt-dlp`, and never swallows validation or SSRF errors into fallback.
