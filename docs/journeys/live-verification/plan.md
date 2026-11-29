@@ -34,7 +34,7 @@ link `src/verification/` to `src/mcp/` and `src/integrations/replay/`.
 
 | Context | Nouns | Verbs | Queries | Harness commands |
 |---|---|---|---|---|
-| `src/verification/` | `FormFactor`, `Cassette`, `LiveSample`, `OutputCheck`, `VerificationReport` *(derived)* | `parseCassette`, `updateCassette` | `validateVendorSchemas`, `redactCassette`, `evaluateOutputChecks`, `classifyCellStatus`, `checkFormFactorParity`, `summarizeReport`, `formatReportSummary` | `verify-mcp check-schemas`, `verify-mcp check-strict <tool> <jsonArgs...>` |
+| `src/verification/` | `FormFactor`, `Cassette`, `LiveSample`, `OutputCheck`, `VerificationReport` *(derived)* | `parseCassette`, `updateCassette` | `validateVendorSchemas`, `redactCassette`, `evaluateOutputChecks`, `classifyCellStatus`, `checkFormFactorParity`, `verificationReport`, `formatVerificationReport` | `verify-mcp check-schemas`, `verify-mcp check-strict <tool> <jsonArgs...>` |
 
 ## External systems
 
@@ -52,7 +52,7 @@ Each slice is one capability, wired through every part of the system with a scen
 
 1. **01 — Cross-Vendor MCP Schema & Strict Conformance (Tracer Bullet).** Upgraded `src/mcp/server.ts` with root `additionalProperties: false`, typed `headers` (`additionalProperties: { type: 'string' }`), MCP `2025-11-25` read-only tool annotations (`D33`), and strict `z.strictObject` runtime rejection of unexpected keys including smuggled `proxy` (`D28`, `I6`); updated `MI-5`/`MI-6`, `scenarios/mcp-interface/01-mcp-server-core-wiring.txt`, and `src/index.test.ts`; added pure `src/verification/` (`validateVendorSchemas`) and `verify-mcp` harness command + scenario. Covers LV-1.
    ([spec](specs/01-cross-vendor-mcp-conformance/spec.md), `scenarios/live-verification/01-cross-vendor-mcp-conformance.txt`)
-2. **02 — Wire-Level Cassette Core & Output Checks.** Added `FormFactor`, `Cassette`, `LiveSample`, `OutputCheck`, `VerificationReport` *(derived)* nouns (`D35`), `parseCassette`, `updateCassette` (never overwriting valid cassettes on failure), `redactCassette` (`D31`/`I7`), `evaluateOutputChecks`, `classifyCellStatus`, `checkFormFactorParity`, and `summarizeReport`/`formatReportSummary` in `src/verification/` with unit tests. Covers LV-2, LV-6 (report & safe-update rules).
+2. **02 — Wire-Level Cassette Core & Output Checks.** Added `FormFactor`, `Cassette`, `LiveSample`, `OutputCheck`, `VerificationReport` *(derived)* nouns (`D35`), `parseCassette`, `updateCassette` (never overwriting valid cassettes on failure), `redactCassette` (`D31`/`I7`), `evaluateOutputChecks`, `classifyCellStatus`, `checkFormFactorParity`, and `verificationReport`/`formatVerificationReport` in `src/verification/` with unit tests. Covers LV-2, LV-6 (report & safe-update rules).
 3. **03 — Local HTTPS CONNECT Replay Proxy & Initial Real-Internet Live Samples.** Implemented ephemeral CA + local HTTPS `CONNECT` replay proxy (`src/integrations/replay/proxy.ts`), curated **Live Samples** (`src/verification/samples.ts`) across all 4 real-world categories, and versioned wire-level **Cassettes** in `fixtures/cassettes/`. Covers LV-3, LV-4.
 4. **04 — Multi-Form-Factor Matrix & On-Demand Live Refresh Runner.** Wired `src/integrations/replay/{drivers,runner,replay.test}.ts` plus `bun run verify:replay` and `bun run verify:live` (`--record`), exercising unmodified `dist/cli.js`, `dist/index.js` (`mcp-stdio`), and `dist/index.js --http` (`mcp-http`) across all 8 **Live Samples** (24 matrix cells) with cross-vendor schema checks, byte-for-byte 3-way parity, and zero SSRF backdoors. Covers LV-5, LV-6.
 

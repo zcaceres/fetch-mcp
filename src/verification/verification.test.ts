@@ -4,10 +4,10 @@ import {
   checkFormFactorParity,
   classifyCellStatus,
   evaluateOutputChecks,
-  formatReportSummary,
+  formatVerificationReport,
   redactCassette,
-  summarizeReport,
   validateVendorSchemas,
+  verificationReport,
 } from './queries.ts';
 import { parseCassette, updateCassette } from './verbs.ts';
 
@@ -204,7 +204,7 @@ describe('verification domain — Slice 02 (LV-2, LV-6, D31, D34, D35, I7)', () 
   });
 
   it('summarizes pass, fail, and skipped_env counts into a Verification Report (D34, D35)', () => {
-    const report = summarizeReport(
+    const report = verificationReport(
       'live',
       [
         { sampleId: 'a', category: 'html-article', formFactor: 'cli', status: 'pass', durationMs: 12 },
@@ -229,8 +229,8 @@ describe('verification domain — Slice 02 (LV-2, LV-6, D31, D34, D35, I7)', () 
     );
     expect(report.totals).toEqual({ pass: 1, fail: 1, skippedEnv: 1 });
     expect(report.ok).toBe(false);
-    expect(formatReportSummary(report)).toContain('[FAIL] c (mcp-http, 20ms)');
-    expect(formatReportSummary(report)).toContain('[SKIP] b (mcp-stdio, 1ms)');
+    expect(formatVerificationReport(report)).toContain('[FAIL] c (mcp-http, 20ms)');
+    expect(formatVerificationReport(report)).toContain('[SKIP] b (mcp-stdio, 1ms)');
   });
 
   it('checks exact 3-way parity across CLI, MCP stdio, and MCP Streamable HTTP including equal-length diffs (LV-5)', () => {

@@ -43,10 +43,17 @@ const redactProxyInText = (text: string, effectiveProxy: string | undefined): st
   if (effectiveProxy) {
     const safeProxy = redactProxyUrl(effectiveProxy);
     sanitized = sanitized.replaceAll(effectiveProxy, safeProxy);
+    const trimmedProxy = effectiveProxy.replace(/\/+$/, '');
+    if (trimmedProxy && trimmedProxy !== effectiveProxy) {
+      sanitized = sanitized.replaceAll(trimmedProxy, safeProxy.replace(/\/+$/, ''));
+    }
   }
-  return sanitized.replace(/(--proxy\s+)(\S+)/g, (_match, prefix: string, value: string) => {
+  sanitized = sanitized.replace(/(--proxy\s+)(\S+)/g, (_match, prefix: string, value: string) => {
     return `${prefix}${redactProxyUrl(value)}`;
   });
+  return sanitized.replace(/[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^\s/@]+@[^\s"'`)\]]+/g, (urlToken) =>
+    redactProxyUrl(urlToken),
+  );
 };
 
 const isTimedOutError = (error: ExecFileException): boolean => error.killed === true || error.code === 'ETIMEDOUT';

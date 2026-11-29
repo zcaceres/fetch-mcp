@@ -125,6 +125,38 @@ describe('parseCliArgs (D12)', () => {
     if (dupNul.ok && dupNul.value.kind === 'fetch') {
       expect(dupNul.value.headers['X-A']).toBe('bad\u0000val');
     }
+
+    const dupCaseCrlf = parseCliArgs([
+      'html',
+      'https://example.com',
+      '--header',
+      'X-A: bad\r\nEvil: 1',
+      '--header',
+      'x-a: good',
+    ]);
+    expect(dupCaseCrlf.ok).toBe(true);
+    if (dupCaseCrlf.ok && dupCaseCrlf.value.kind === 'fetch') {
+      expect(dupCaseCrlf.value.headers['X-A']).toContain('\r\n');
+    }
+  });
+
+  it('keeps the last value across alternating-case duplicate --header flags (D18)', () => {
+    const result = parseCliArgs([
+      'html',
+      'https://example.com',
+      '--header',
+      'X-Test: first',
+      '--header',
+      'x-test: second',
+      '--header',
+      'X-Test: third',
+    ]);
+    expect(result.ok).toBe(true);
+    if (result.ok && result.value.kind === 'fetch') {
+      expect(result.value.headers).toEqual({
+        'X-Test': 'third',
+      });
+    }
   });
 });
 

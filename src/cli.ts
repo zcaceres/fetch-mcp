@@ -136,7 +136,11 @@ export const parseCliArgs = (argv: readonly string[]): Result<CliAction, string>
         const parsed = parseHeaderFlag(value);
         if (!parsed.ok) return parsed;
         const [k, v] = parsed.value;
-        if (!(k in headers) || !hasInvalidHeaderValue(headers[k] ?? '')) {
+        const existingKey = Object.keys(headers).find((key) => key.toLowerCase() === k.toLowerCase());
+        if (existingKey === undefined) {
+          headers[k] = v;
+        } else if (!hasInvalidHeaderValue(headers[existingKey] ?? '')) {
+          delete headers[existingKey];
           headers[k] = v;
         }
         i++;

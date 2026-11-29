@@ -308,7 +308,7 @@ const statusLabel = (status: CellStatus): 'PASS' | 'FAIL' | 'SKIP' => {
 /**
  * Summarizes individual verification cells into a derived Verification Report (D30, D34, D35).
  */
-export const summarizeReport = (
+export const verificationReport = (
   mode: 'replay' | 'live',
   cells: readonly VerificationCell[],
   recordedAt: string,
@@ -347,7 +347,7 @@ export const summarizeReport = (
 /**
  * Formats a concise human-readable Verification Report table for terminal/agent inspection (D34, D35).
  */
-export const formatReportSummary = (report: VerificationReport): string => {
+export const formatVerificationReport = (report: VerificationReport): string => {
   const lines: string[] = [
     `Verification (${report.mode}) — pass: ${report.totals.pass}, fail: ${report.totals.fail}, skipped_env: ${report.totals.skippedEnv}`,
   ];
