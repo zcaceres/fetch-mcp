@@ -285,9 +285,7 @@ npx -p mcp-fetch-server mcp-fetch transcript 'https://www.youtube.com/watch?v=jN
             <span class="section-meta">Claude · Gemini · OpenAI · Inspector</span>
           </div>
           <p class="section-prose">
-            Every tool schema conforms to Anthropic, Google Gemini, and OpenAI MCP specifications with root
-            <code>additionalProperties: false</code>, typed <code>headers</code>, and <code>2025-11-25</code> read-only
-            annotations.
+            Works out of the box with Claude, Gemini, OpenAI, Cursor, and MCP Inspector.
           </p>
 
           <div class="terminal-block" data-tabs>
@@ -367,21 +365,11 @@ claude mcp add fetch -- npx mcp-fetch-server</code></pre>
               <span class="section-num">03</span>
               <h2 class="section-title">MCP Tools &amp; Formats</h2>
             </div>
-            <span class="section-meta">Read-only · strict schemas</span>
+            <span class="section-meta">6 read-only tools</span>
           </div>
           <p class="section-prose">
-            Every tool advertises MCP <code>2025-11-25</code> read-only annotations and strictly rejects unexpected
-            keys (such as a caller-supplied <code>proxy</code>) with <code>isError: true</code> before any network I/O.
-            Unknown tool names and invalid pagination cursors return JSON-RPC <code>-32602</code>.
+            Six read-only tools for pulling public URLs in the exact format your agent needs.
           </p>
-
-          <div class="pill-row" aria-label="MCP tool annotations">
-            <span class="badge-teal">readOnlyHint: true</span>
-            <span class="badge-teal">destructiveHint: false</span>
-            <span class="badge-teal">idempotentHint: true</span>
-            <span class="badge-teal">openWorldHint: true</span>
-            <span class="badge-highlight">additionalProperties: false</span>
-          </div>
 
           <div class="spec-list">
             <div class="spec-row">

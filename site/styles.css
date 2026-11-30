@@ -712,13 +712,6 @@ pre code {
   text-transform: uppercase;
 }
 
-/* Inline Annotation Strip */
-.pill-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2);
-}
-
 /* Callout Strip */
 .callout {
   display: flex;
