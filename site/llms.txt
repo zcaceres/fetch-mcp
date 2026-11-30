@@ -113,7 +113,7 @@ Flags:
 
 ## More Projects by zach.dev
 
-- [markdownify-mcp](https://github.com/zcaceres/markdownify-mcp): Convert PDFs, Office docs, images, audio, web pages, and Git repositories into clean Markdown over MCP.
+- [markdownify-mcp](https://markdownify.zach.dev): Convert PDFs, Office docs, images, audio, web pages, and Git repositories into clean Markdown over MCP.
 - [gtasks-mcp](https://github.com/zcaceres/gtasks-mcp): Google Tasks MCP server for managing task lists and to-dos from AI agents.
 - [spotify-cli](https://spotify-cli.zach.dev): Control Spotify playback, search tracks, and manage playlists from your AI agent or terminal.
 - [builtwith-mcp](https://builtwith.zach.dev): Query website technology stacks via BuiltWith over MCP or the CLI.
