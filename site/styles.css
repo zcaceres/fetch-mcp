@@ -685,6 +685,26 @@ pre code {
   color: var(--color-ink-muted);
 }
 
+.spec-row-link {
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 120ms ease;
+}
+
+.spec-row-link:hover {
+  background-color: var(--color-surface);
+}
+
+.spec-row-link:hover .spec-key {
+  color: var(--color-teal-dark);
+  text-decoration: underline;
+}
+
+.spec-row-link:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: -2px;
+}
+
 .subsection-kicker {
   margin: 8px 0 0 0;
   font-family: var(--font-mono);

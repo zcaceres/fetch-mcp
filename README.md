@@ -198,6 +198,13 @@ bun run verify:replay              # Run 3-form-factor offline cassette replay (
 bun run verify:live                # On-demand live-internet verification across all 3 form factors (add -- --record to refresh cassettes)
 ```
 
+## More MCP & CLI Projects
+
+- **[markdownify-mcp](https://github.com/zcaceres/markdownify-mcp)** — Convert PDFs, Office docs, images, audio, web pages, and Git repositories into clean Markdown over MCP.
+- **[gtasks-mcp](https://github.com/zcaceres/gtasks-mcp)** — Google Tasks MCP server for managing task lists and to-dos from AI agents.
+- **[spotify-cli](https://spotify-cli.zach.dev)** — Control Spotify playback, search tracks, and manage playlists from your AI agent or terminal.
+- **[builtwith-mcp](https://builtwith.zach.dev)** — Query website technology stacks via BuiltWith over MCP or the CLI.
+
 ## License
 
 This project is licensed under the MIT License.
