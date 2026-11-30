@@ -26,8 +26,8 @@ import {
   checkFormFactorParity,
   classifyCellStatus,
   evaluateOutputChecks,
-  formatReportSummary,
-  summarizeReport,
+  formatVerificationReport,
+  verificationReport,
 } from '../../verification/queries.ts';
 import { LIVE_SAMPLES } from '../../verification/samples.ts';
 import { parseCassette, updateCassette } from '../../verification/verbs.ts';
@@ -386,7 +386,7 @@ export const runVerificationMatrix = async (options: RunMatrixOptions): Promise<
     await closeProxy?.().catch(() => undefined);
   }
 
-  return summarizeReport(options.mode, cells, recordedAt);
+  return verificationReport(options.mode, cells, recordedAt);
 };
 
 const isDirectEntrypoint = (): boolean => {
@@ -406,7 +406,7 @@ if (isDirectEntrypoint()) {
       if (jsonOnly) {
         process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
       } else {
-        process.stdout.write(`${formatReportSummary(report)}\n\n${JSON.stringify(report, null, 2)}\n`);
+        process.stdout.write(`${formatVerificationReport(report)}\n\n${JSON.stringify(report, null, 2)}\n`);
       }
       process.exit(report.ok ? 0 : 1);
     })

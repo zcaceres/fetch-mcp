@@ -262,6 +262,10 @@ exit 0`,
       'ytdlp-stderr-fail.sh',
       'echo "ERROR: unable to connect via http://alice:topsecret@proxy.internal:8080/" >&2; exit 1',
     );
+    const noSlashFailStub = makeScript(
+      'ytdlp-noslash-fail.sh',
+      'echo "ERROR: unable to connect via http://alice:topsecret@proxy.internal:8080" >&2; exit 1',
+    );
     const proxyUrl = 'http://alice:topsecret@proxy.internal:8080/';
 
     const silentRes = await createRealYtDlp({ binary: silentFailStub }).downloadSubtitles(
@@ -286,6 +290,18 @@ exit 0`,
       expect(stderrRes.error).not.toContain('topsecret');
       expect(stderrRes.error).not.toContain('alice');
       expect(stderrRes.error).toContain('http://proxy.internal:8080/');
+    }
+
+    const noSlashRes = await createRealYtDlp({ binary: noSlashFailStub }).downloadSubtitles(
+      TargetUrl('https://www.youtube.com/watch?v=cred3'),
+      LanguageCode('en'),
+      proxyUrl,
+    );
+    expect(noSlashRes.ok).toBe(false);
+    if (!noSlashRes.ok) {
+      expect(noSlashRes.error).not.toContain('topsecret');
+      expect(noSlashRes.error).not.toContain('alice');
+      expect(noSlashRes.error).toContain('http://proxy.internal:8080');
     }
   });
 });
