@@ -79,7 +79,7 @@ Flags:
 - `--start-index <N>`: Start content from this character index.
 - `--proxy <URL>`: Explicit proxy URL (`http`, `https`, `socks4`, `socks4a`, `socks5`, `socks5h`, or bare `host:port`; bypasses `NO_PROXY`).
 - `--lang <code>`: Caption language code (valid only with `transcript`; rejected on web subcommands; default `en`).
-- `--help` / `--version`: Print help or version (`2.0.0`).
+- `--help` / `--version`: Print help or version (`2.0.1`).
 
 ## Environment Variables (Operator Limits & Proxy Policy)
 

@@ -174,21 +174,6 @@ pre code {
   white-space: nowrap;
 }
 
-.badge-teal {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 8px;
-  background-color: var(--color-teal-soft);
-  border: 1px solid var(--color-teal);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: var(--font-weight-semibold);
-  line-height: 14px;
-  letter-spacing: 0.06em;
-  color: var(--color-teal-dark);
-  white-space: nowrap;
-}
-
 .topbar-nav {
   display: flex;
   align-items: center;
