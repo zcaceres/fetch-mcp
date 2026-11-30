@@ -11,7 +11,7 @@
     <meta property="og:title" content="Fetch MCP — SSRF-Hardened Web Fetcher for MCP &amp; CLI" />
     <meta
       property="og:description"
-      content="Safely fetch any web content without opening your network — SSRF-hardened MCP server (stdio &amp; 2025-11-25 Streamable HTTP) and CLI."
+      content="Fetch the public web in agent-ready formats — lightweight, zero-Python MCP server (stdio &amp; 2025-11-25 Streamable HTTP) and CLI with built-in SSRF protection."
     />
     <meta property="og:url" content="https://fetch.zach.dev" />
     <meta property="og:site_name" content="Fetch MCP" />
@@ -169,11 +169,12 @@
               <span class="badge-teal">MCP 2025-11-25</span>
               <span class="hero-kicker">STDIO · STREAMABLE HTTP · CLI</span>
             </div>
-            <h1 class="hero-title">Safely fetch any web content without opening your network.</h1>
+            <h1 class="hero-title">Fetch the public web in agent-ready formats.</h1>
             <p class="hero-lead">
-              A lightweight, SSRF-hardened MCP server (<code>mcp-fetch-server</code>) and local CLI
-              (<code>mcp-fetch</code>) that retrieves public web pages, Readability articles, JSON, and YouTube
-              transcripts in clean, agent-ready text formats. Supports Node.js <code>&gt;= 22</code> LTS and Bun.
+              A lightweight, zero-Python MCP server (<code>mcp-fetch-server</code>) and local CLI
+              (<code>mcp-fetch</code>) for HTML, Markdown, Readability articles, plain text, JSON, and YouTube
+              transcripts—with custom headers, HTTP/SOCKS proxies, pagination, and built-in SSRF protection. Supports
+              Node.js <code>&gt;= 22</code> LTS and Bun.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#quickstart">Quickstart Guide</a>
@@ -208,7 +209,7 @@
           </div>
           <p class="section-prose">
             Run <code>mcp-fetch-server</code> over <code>stdio</code> or stateless MCP <code>2025-11-25</code>
-            Streamable HTTP, or invoke the same domain core directly from your shell via <code>mcp-fetch</code>.
+            Streamable HTTP, or run the same fetcher directly from your shell via <code>mcp-fetch</code>.
           </p>
 
           <div class="terminal-block" data-tabs>
@@ -318,9 +319,9 @@ npx -p mcp-fetch-server mcp-fetch transcript 'https://www.youtube.com/watch?v=jN
                   role="tab"
                   aria-selected="false"
                   data-tab-target="claude"
-                  data-filename="claude_desktop_config.json"
+                  data-filename="terminal"
                 >
-                  Minimal stdio
+                  Claude Code CLI
                 </button>
               </div>
               <div class="terminal-actions">
@@ -352,14 +353,8 @@ npx mcp-fetch-server --http --port 3000
 npx @modelcontextprotocol/inspector --url http://127.0.0.1:3000/mcp</code></pre>
               </div>
               <div class="terminal-panel" data-tab-panel="claude">
-                <pre><code>{
-  "mcpServers": {
-    "fetch": {
-      "command": "npx",
-      "args": ["mcp-fetch-server"]
-    }
-  }
-}</code></pre>
+                <pre><code># Register Fetch MCP in Claude Code
+claude mcp add fetch -- npx mcp-fetch-server</code></pre>
               </div>
             </div>
           </div>
@@ -423,9 +418,7 @@ npx @modelcontextprotocol/inspector --url http://127.0.0.1:3000/mcp</code></pre>
             </div>
             <div class="spec-row">
               <span class="spec-key">fetch_html</span>
-              <span class="spec-desc"
-                >Retrieves a URL and returns its unmodified UTF-8 HTML body within <code>MAX_RESPONSE_BYTES</code>.</span
-              >
+              <span class="spec-desc">Retrieves a public URL and returns its unmodified UTF-8 HTML body.</span>
               <span class="spec-tag">text/html</span>
             </div>
             <div class="spec-row">
@@ -493,7 +486,7 @@ npx @modelcontextprotocol/inspector --url http://127.0.0.1:3000/mcp</code></pre>
           <p class="section-prose">
             Use <code>mcp-fetch &lt;command&gt; &lt;url&gt; [flags]</code> directly from terminals or scripts. Subcommands
             mirror the MCP tools: <code>html</code>, <code>markdown</code>, <code>readable</code>, <code>text</code>,
-            <code>json</code>, and <code>transcript</code>. Domain errors write to <code>stderr</code> and exit
+            <code>json</code>, and <code>transcript</code>. Errors write to <code>stderr</code> and exit
             <code>1</code>.
           </p>
 
@@ -668,11 +661,11 @@ mcp-fetch json https://api.example.com/data --proxy socks5://127.0.0.1:1080</cod
             <div class="callout-body">
               <div class="callout-heading">
                 <span class="badge-highlight">SECURITY MODEL</span>
-                <h3 class="callout-title">Hardened by default, never silent.</h3>
+                <h3 class="callout-title">Fail-closed by default.</h3>
               </div>
               <p class="callout-text">
-                Every request, redirect hop, DNS resolution, decompression stream, and MCP tool invocation enforces
-                explicit fail-closed invariants with zero escape hatches for untrusted Agents.
+                Every request, redirect hop, DNS lookup, decompression stream, and MCP tool call fails closed—blocked
+                IPs, invalid limits, bad proxies, and unexpected arguments error explicitly instead of falling back.
               </p>
             </div>
             <a

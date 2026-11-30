@@ -1,6 +1,6 @@
 # Fetch MCP (`mcp-fetch-server` v2.0.0)
 
-> Safely fetch any web content without opening your network. Lightweight, SSRF-hardened MCP server (`mcp-fetch-server`, supporting `stdio` and `2025-11-25` Streamable HTTP) and local CLI (`mcp-fetch`) for fetching public HTTP(S) content as HTML, Markdown, Mozilla Readability articles, plain text, JSON, or YouTube transcripts. Supports Node.js `>= 22` LTS and Bun.
+> Fetch the public web in agent-ready formats. Lightweight, zero-Python MCP server (`mcp-fetch-server`, supporting `stdio` and `2025-11-25` Streamable HTTP) and local CLI (`mcp-fetch`) for HTML, Markdown, Mozilla Readability articles, plain text, JSON, and YouTube transcripts—with custom headers, HTTP/SOCKS proxies, pagination, and built-in SSRF protection. Supports Node.js `>= 22` LTS and Bun.
 
 - Site: https://fetch.zach.dev
 - Source: https://github.com/zcaceres/fetch-mcp
