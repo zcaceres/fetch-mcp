@@ -382,22 +382,6 @@ pre code {
   min-width: 0;
 }
 
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.hero-kicker {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--leading-xs);
-  letter-spacing: 0.06em;
-  color: var(--color-ink-muted);
-}
-
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
