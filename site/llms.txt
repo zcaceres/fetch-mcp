@@ -90,7 +90,7 @@ Flags:
 - `HTTPS_PROXY` / `https_proxy`: Proxy URL for `https://` requests (`HTTPS_PROXY` -> `https_proxy` -> `HTTP_PROXY` -> `http_proxy` -> `ALL_PROXY` -> `all_proxy`).
 - `HTTP_PROXY` / `http_proxy`: Proxy URL for `http://` requests (and fallback for `https://`).
 - `ALL_PROXY` / `all_proxy`: Fallback proxy URL for HTTP/HTTPS requests (also forwarded to `yt-dlp --proxy`).
-- `NO_PROXY` / `no_proxy`: Comma-separated hostnames, `.domain` suffixes, `:port` entries, `[ipv6]:port`, or `*` bypassing Operator env proxies (non-empty `NO_PROXY` takes precedence over `no_proxy`).
+- `NO_PROXY` / `no_proxy`: Comma-separated hostnames, `.domain` / `*.domain` suffixes, `:port` entries, `[ipv6]:port`, or `*` bypassing Operator env proxies (non-empty `NO_PROXY` takes precedence over `no_proxy`).
 
 ## Security Invariants
 

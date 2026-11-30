@@ -157,7 +157,7 @@ mcp-fetch json https://api.example.com/data --proxy socks5://127.0.0.1:1080
 | `HTTPS_PROXY` / `https_proxy` | Proxy URL for `https://` requests (`http`, `https`, `socks4`, `socks4a`, `socks5`, `socks5h`, or bare `host:port`) |
 | `HTTP_PROXY` / `http_proxy` | Proxy URL for `http://` requests (fallback for `https://`) |
 | `ALL_PROXY` / `all_proxy` | Fallback proxy URL for HTTP/HTTPS requests |
-| `NO_PROXY` / `no_proxy` | Comma-separated hostnames, `.domain` suffixes, `:port` entries, `[ipv6]:port`, or `*` bypassing Operator env proxies (non-empty `NO_PROXY` takes precedence over `no_proxy`) |
+| `NO_PROXY` / `no_proxy` | Comma-separated hostnames, `.domain` / `*.domain` suffixes, `:port` entries, `[ipv6]:port`, or `*` bypassing Operator env proxies (non-empty `NO_PROXY` takes precedence over `no_proxy`) |
 
 Example with custom limits and an Operator proxy:
 
