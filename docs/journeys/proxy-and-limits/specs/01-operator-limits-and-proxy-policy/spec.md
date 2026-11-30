@@ -76,7 +76,7 @@ The derived checks this slice computes. Never stored, never refused.
 
 | Function | Definition |
 |---|---|
-| `isNoProxyMatch(targetUrl: URL, noProxy: string | undefined): boolean` | Splits `noProxy` on `,`; matches `*`, exact hostname, `.domain`/subdomain suffix, optional `:port`, and `[ipv6]:port` (canonicalizing IPv6 literals and rejecting malformed port/bracket syntax) against normalized target hostname and effective port (`443` for `https:`, `80` for `http:`) (D24). |
+| `isNoProxyMatch(targetUrl: URL, noProxy: string | undefined): boolean` | Splits `noProxy` on `,`; matches `*`, exact hostname, `.domain`/`*.domain` subdomain suffix (matching both subdomains and the apex domain), optional `:port`, and `[ipv6]:port` (canonicalizing IPv6 literals and rejecting malformed port/bracket syntax) against normalized target hostname and effective port (`443` for `https:`, `80` for `http:`) (D24). |
 | `redactProxyUrl(proxyUrl: string): string` | Strips username/password credentials from valid and malformed proxy URLs (including passwords containing `@`, `/`, `?`, `#`, or `%`) so secrets never leak into logs or error messages (D31, I7). |
 
 ## Harness
@@ -96,6 +96,6 @@ The derived checks this slice computes. Never stored, never refused.
 
 ## Tests
 
-- **Domain tests** (`src/policy/policy.test.ts`): pure given/when/then tests for `parseOperatorLimits` (defaults, `DEFAULT_LIMIT=0`, custom limits, invalid/negative/float/zero-max-bytes failures), `isNoProxyMatch` (`*`, exact host, `.domain`, subdomain, `:port`, `[ipv6]:port`), `redactProxyUrl` (removes `user:pass@` in valid and malformed URLs), and `resolveProxyPolicy` (precedence, lowercase fallbacks, `NO_PROXY`, CLI `--proxy` overriding `NO_PROXY`, bare `host:port`, `socks4`/`socks4a`/`socks5`/`socks5h`, malformed/unsupported schemes).
+- **Domain tests** (`src/policy/policy.test.ts`): pure given/when/then tests for `parseOperatorLimits` (defaults, `DEFAULT_LIMIT=0`, custom limits, invalid/negative/float/zero-max-bytes failures), `isNoProxyMatch` (`*`, exact host, `.domain`, `*.domain`, subdomain, `:port`, `[ipv6]:port`), `redactProxyUrl` (removes `user:pass@` in valid and malformed URLs), and `resolveProxyPolicy` (precedence, lowercase fallbacks, `NO_PROXY`, CLI `--proxy` overriding `NO_PROXY`, bare `host:port`, `socks4`/`socks4a`/`socks5`/`socks5h`, malformed/unsupported schemes).
 - **Orchestration tests** (`src/fetching/fetching.test.ts` & `src/transcript/transcript.test.ts`): `executeFetch` per-hop Proxy Policy re-evaluation & delegated DNS, and `executeFetchTranscript` proxied `yt-dlp` `--proxy` + skipped `checkHost` + local allowlist enforcement.
 - **Scenario:** `scenarios/proxy-and-limits/01-operator-limits-and-proxy-policy.txt`.

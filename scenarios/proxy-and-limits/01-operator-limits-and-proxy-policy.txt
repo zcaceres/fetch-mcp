@@ -98,6 +98,28 @@ proxy: direct
 > origin last-proxy https://sub.example.com/direct
 proxy: socks5://127.0.0.1:1080
 
+# NO_PROXY *.domain wildcard matches both subdomains and apex domain (PL-4, D24)
+> env set NO_PROXY *.example.com
+env: NO_PROXY=*.example.com
+
+> fetch html https://sub.example.com/direct
+| <p>direct-via-noproxy</p>
+
+> origin last-proxy https://sub.example.com/direct
+proxy: direct
+
+> origin serve https://example.com/apex-direct 200 <p>apex-via-wildcard-noproxy</p>
+origin: 200 https://example.com/apex-direct
+
+> dns set example.com 93.184.216.34
+dns: example.com -> 93.184.216.34
+
+> fetch html https://example.com/apex-direct
+| <p>apex-via-wildcard-noproxy</p>
+
+> origin last-proxy https://example.com/apex-direct
+proxy: direct
+
 # Unsupported, bare-without-port, or malformed proxy URLs fail explicitly without falling back or leaking credentials (PL-5, D14, D23, D24, D25, D31, I7)
 > env clear
 env: cleared

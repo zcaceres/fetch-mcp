@@ -47,7 +47,7 @@ Scenario: Operator env proxy precedence and bare host:port normalization
 
 @PL-4 @D2 @D6 @D24
 Scenario: NO_PROXY bypasses Operator env proxies, while explicit CLI --proxy overrides both env proxies and NO_PROXY
-  Given the Operator sets HTTP_PROXY/HTTPS_PROXY and NO_PROXY matching a host, subdomain suffix, port, IPv6 host, or "*"
+  Given the Operator sets HTTP_PROXY/HTTPS_PROXY and NO_PROXY matching a host, `.domain` or `*.domain` suffix, port, IPv6 host, or "*"
   When an actor fetches a matching Target URL without --proxy
   Then the request uses a direct connection (D24)
   When a CLI User fetches the same Target URL with explicit --proxy

@@ -75,6 +75,15 @@ describe('policy domain (Slice 01)', () => {
       expect(isNoProxyMatch(new URL('https://example.com'), 'example.com')).toBe(true);
       expect(isNoProxyMatch(new URL('https://api.example.com'), '.example.com')).toBe(true);
       expect(isNoProxyMatch(new URL('https://example.com'), '.example.com')).toBe(true);
+      expect(isNoProxyMatch(new URL('https://api.example.com'), '*.example.com')).toBe(true);
+      expect(isNoProxyMatch(new URL('https://api.internal.example.com'), '*.internal.example.com')).toBe(true);
+      expect(isNoProxyMatch(new URL('https://example.com'), '*.example.com')).toBe(true);
+      expect(isNoProxyMatch(new URL('https://api.example.com'), '*.other.com')).toBe(false);
+      expect(isNoProxyMatch(new URL('https://api.example.com:8443'), '*.example.com:8443')).toBe(true);
+      expect(isNoProxyMatch(new URL('https://api.example.com:8443'), '*.example.com:443')).toBe(false);
+      expect(isNoProxyMatch(new URL('https://example.com'), '*.')).toBe(false);
+      expect(isNoProxyMatch(new URL('https://api.example.com'), '*example.com')).toBe(false);
+      expect(isNoProxyMatch(new URL('https://api.example.com'), '**.example.com')).toBe(false);
       expect(isNoProxyMatch(new URL('https://notexample.com'), 'example.com')).toBe(false);
       expect(isNoProxyMatch(new URL('https://example.com:8443'), 'example.com:8443')).toBe(true);
       expect(isNoProxyMatch(new URL('https://example.com'), 'example.com:8443')).toBe(false);

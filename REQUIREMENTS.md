@@ -23,7 +23,7 @@ something they cover.
 - [README.md](README.md): project overview, MCP tools, CLI usage, environment variables, and security features (v2.0.0).
 - [package.json](package.json): package metadata (`mcp-fetch-server` v2.0.0), binaries, scripts, and runtime dependencies.
 - [src/](src/): Functional DDD implementation (`shared/`, `policy/`, `fetching/`, `transcript/`, `mcp/`, `verification/`, `integrations/`, `index.ts`, `cli.ts`).
-- GitHub issues & pull requests (`zcaceres/fetch-mcp` issues `#47`, `#49`, `#50`; PRs `#44`, `#46`, `#48`).
+- GitHub issues & pull requests (`zcaceres/fetch-mcp` issues `#47`, `#49`, `#50`; PRs `#44`, `#46`, `#48`, `#57`).
 - Anthropic / MCP `2025-11-25` server specification & `@modelcontextprotocol/inspector` docs (reviewed 2026-11-27): `stdio` stdout hygiene, Streamable HTTP transport, `2025-11-25` tool annotations, and cross-client testing.
 - Google Gemini CLI MCP server documentation (reviewed 2026-11-27): `mcpServers` stdio/Streamable HTTP configuration and Gemini API tool schema validation rules.
 - OpenAI Responses API & Agents SDK MCP documentation (reviewed 2026-11-27): `MCPServerStdio` / `MCPServerStreamableHttp` / hosted MCP expectations, root `additionalProperties: false` strict schema rules, and tool safety annotations.
@@ -237,7 +237,7 @@ for an undecided rule and will change with it.
 
 ### D24. Proxy Policy precedence, `NO_PROXY`, bare `host:port`, and per-hop evaluation
 
-- **Decided (2026-11-27):** Effective **Proxy Policy** is resolved per Target URL and re-evaluated on every HTTP redirect hop: explicit CLI `--proxy` always takes precedence and bypasses `NO_PROXY`; otherwise Operator env vars apply while honoring `NO_PROXY`/`no_proxy` (`*`, exact host, `.domain`/subdomain suffix, optional `:port`, and `[ipv6]:port` with canonical IPv6 matching; non-empty `NO_PROXY` takes precedence over `no_proxy`, and empty/blank `NO_PROXY` falls back to `no_proxy`). For `https:` targets, precedence is `HTTPS_PROXY` → `https_proxy` → `HTTP_PROXY` → `http_proxy` → `ALL_PROXY` → `all_proxy`; for `http:` targets, `HTTP_PROXY` → `http_proxy` → `ALL_PROXY` → `all_proxy`. Bare scheme-less proxy values must include an explicit `:<port>` (`host:port` or `[ipv6]:port`) to normalize to `http://<host:port>`; bare hostnames without `:port` fail as malformed per D25.
+- **Decided (2026-11-30):** Effective **Proxy Policy** is resolved per Target URL and re-evaluated on every HTTP redirect hop: explicit CLI `--proxy` always takes precedence and bypasses `NO_PROXY`; otherwise Operator env vars apply while honoring `NO_PROXY`/`no_proxy` (`*`, exact host, `.domain`/`*.domain` subdomain suffix matching both subdomains and the apex domain, optional `:port`, and `[ipv6]:port` with canonical IPv6 matching; non-empty `NO_PROXY` takes precedence over `no_proxy`, and empty/blank `NO_PROXY` falls back to `no_proxy`). For `https:` targets, precedence is `HTTPS_PROXY` → `https_proxy` → `HTTP_PROXY` → `http_proxy` → `ALL_PROXY` → `all_proxy`; for `http:` targets, `HTTP_PROXY` → `http_proxy` → `ALL_PROXY` → `all_proxy`. Bare scheme-less proxy values must include an explicit `:<port>` (`host:port` or `[ipv6]:port`) to normalize to `http://<host:port>`; bare hostnames without `:port` fail as malformed per D25.
 
 ### D25. Fail explicitly on invalid Operator limits and invalid proxy URLs
 

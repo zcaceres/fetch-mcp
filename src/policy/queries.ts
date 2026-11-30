@@ -20,7 +20,7 @@ const getEffectivePort = (url: URL): string => {
 
 /**
  * Returns true if `targetUrl` matches any comma-separated entry in `noProxy` (`*`, exact host,
- * `.domain`/subdomain suffix, optional `:port`, and `[ipv6]:port` with canonical IPv6 matching) (D24).
+ * `.domain`/`*.domain` subdomain suffix, optional `:port`, and `[ipv6]:port` with canonical IPv6 matching) (D24).
  */
 export const isNoProxyMatch = (targetUrl: URL, noProxy: string | undefined): boolean => {
   if (!noProxy) return false;
@@ -73,7 +73,10 @@ export const isNoProxyMatch = (targetUrl: URL, noProxy: string | undefined): boo
       continue;
     }
 
-    const pattern = entryHost.replace(/^\.+/, '').replace(/\.+$/, '');
+    const pattern = entryHost
+      .replace(/^\*(?=\.)/, '')
+      .replace(/^\.+/, '')
+      .replace(/\.+$/, '');
     if (!pattern) continue;
 
     if (host === pattern || host.endsWith(`.${pattern}`)) {
