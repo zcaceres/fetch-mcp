@@ -14,16 +14,15 @@ The designs, flows, tickets and documents behind this journey, from its design s
 ## Shape
 
 An **Operator** configures process-level proxy routing (`HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, `NO_PROXY`) and
-limits (`DEFAULT_LIMIT`, `MAX_RESPONSE_BYTES`) via OS Environment, or a **CLI User** supplies `--proxy`. A new pure
+limits (`DEFAULT_LIMIT`, `MAX_RESPONSE_BYTES`) via OS Environment, or a **CLI User** supplies `--proxy`. The pure
 bounded context `src/policy/` parses Operator limits (failing explicitly on invalid values per `D25`), evaluates
 `NO_PROXY`, and resolves the effective **Proxy Policy** (`direct` or validated `http:`/`https:`/`socks4:`/`socks4a:`/
 `socks5:`/`socks5h:` `ProxyUrl`, normalizing bare `host:port` to `http://` per `D23`–`D25`). Callers (harness, CLI,
-and later MCP server) link `src/policy/` into `src/fetching/` and `src/transcript/` through port callbacks without
+and MCP server) link `src/policy/` into `src/fetching/` and `src/transcript/` through port callbacks without
 contexts importing each other. On every hop, local SSRF / YouTube host checks still run (`I1`, `I3`), while active
 proxies skip local DNS resolution and delegate hostname DNS to the proxy (`D8`, `D23`, `D26`). The real HTTP client
 (`src/integrations/origin/client.ts`) implements zero-dependency HTTP forwarding, HTTPS `CONNECT` tunneling, and
-SOCKS4/4a/5/5h tunneling with credential redaction, `30s` timeouts, and `MAX_RESPONSE_BYTES` caps (`D5`, `D9`, `I5`),
-allowing `src/cli.ts` to drop its legacy `Fetcher` proxy fallback completely.
+SOCKS4/4a/5/5h tunneling with credential redaction, `30s` timeouts, and `MAX_RESPONSE_BYTES` caps (`D5`, `D9`, `I5`).
 
 ## Contexts, verbs and queries
 

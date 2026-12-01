@@ -20,8 +20,8 @@ What each journey's users can do and see is in its acceptance criteria, which ci
 Where the context came from: briefs, documents, designs, tickets, code, people. Re-read them before deciding
 something they cover.
 
-- [README.md](README.md): project overview, MCP tools, CLI usage, environment variables, and security features (v2.0.0).
-- [package.json](package.json): package metadata (`mcp-fetch-server` v2.0.0), binaries, scripts, and runtime dependencies.
+- [README.md](README.md): project overview, MCP tools, CLI usage, environment variables, and security features (v2).
+- [package.json](package.json): package metadata (`mcp-fetch-server` v2), binaries, scripts, and runtime dependencies.
 - [src/](src/): Functional DDD implementation (`shared/`, `policy/`, `fetching/`, `transcript/`, `mcp/`, `verification/`, `integrations/`, `index.ts`, `cli.ts`).
 - GitHub issues & pull requests (`zcaceres/fetch-mcp` issues `#47`, `#49`, `#50`; PRs `#44`, `#46`, `#48`, `#57`).
 - Anthropic / MCP `2025-11-25` server specification & `@modelcontextprotocol/inspector` docs (reviewed 2026-11-27): `stdio` stdout hygiene, Streamable HTTP transport, `2025-11-25` tool annotations, and cross-client testing.
@@ -273,7 +273,7 @@ for an undecided rule and will change with it.
 
 ### D33. Cross-vendor MCP schema compatibility and `2025-11-25` tool annotations
 
-- **Decided (2026-11-27):** All six MCP tool schemas (`D12`) conform to Anthropic (Claude), Google (Gemini), and OpenAI MCP server requirements: root `additionalProperties: false` (matched by strict runtime validation per `D28`), typed `headers` (`additionalProperties: { type: "string" }`), flat standard JSON Schema without unsupported composition keywords, MCP `2025-11-25` tool annotations (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true`), clean `stdout` JSON-RPC hygiene (`stdio`), and stock `@modelcontextprotocol/sdk` `Client` interop over built `dist/` binaries.
+- **Decided (2026-11-27):** All six MCP tool schemas (`D12`) conform to Anthropic (Claude), Google (Gemini), and OpenAI MCP server requirements: `snake_case` tool names, root `additionalProperties: false` (matched by strict runtime validation per `D28`), typed `headers` (`additionalProperties: { type: "string" }`), flat standard JSON Schema without `oneOf`/`anyOf`/`allOf` composition keywords or non-portable JSON Schema `format` keywords, MCP `2025-11-25` tool annotations (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true`), clean `stdout` JSON-RPC hygiene (`stdio`), and stock `@modelcontextprotocol/sdk` `Client` interop over built `dist/` binaries.
 
 ### D34. On-demand record-and-replay real-internet verification
 
