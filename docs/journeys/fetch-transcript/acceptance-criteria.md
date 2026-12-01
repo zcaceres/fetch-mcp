@@ -7,7 +7,7 @@ starting in the harness and wiring into real `yt-dlp` and the CLI ([plan](plan.m
 
 Rules that hold whichever journey is involved, and the decisions (D#), questions (U#) and invariants (I#) cited here,
 are in [`REQUIREMENTS.md`](../../../REQUIREMENTS.md). These criteria say what **Agent** and **CLI User** can do and
-see; they cite rules rather than restate them. Each slice's [spec](specs/) names the criteria it covers.
+see; they cite rules rather than restate them.
 
 Each criterion is one or more Gherkin scenarios tagged with its id (`@FT-1`) and the decisions, questions and
 invariants it cites. Scenarios that share an id make up one criterion.

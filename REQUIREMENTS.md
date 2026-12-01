@@ -89,13 +89,13 @@ system computes a value for us, its rule for it is recorded here, as that system
 
 ### Web Content Fetching
 - An Agent or CLI User can `fetch` a public `http:` or `https:` Target URL and receive its Rendered Output as `html`, `markdown`, `readable`, `text`, or `json`, with single-attempt delivery, case-insensitive `User-Agent`/`Accept-Encoding` defaulting, case-insensitive last-value-wins deduplication of duplicate caller headers, and rejection of CR/LF, non-HTTP-token header names, and invalid header-value characters (D1, D3, D4, D12, D16, D18).
-- `fetch` follows up to 10 HTTP redirects, validating every redirect hop against SSRF rules, stripping `Authorization`, `Cookie`, and `Proxy-Authorization` headers across origin boundaries, and treating redirect statuses without a `Location` header as non-2xx HTTP errors (D8, D9, D14, D17, I1, I4).
+- `fetch` follows up to 10 HTTP redirects, resolving relative `Location` headers against the current URL, validating every redirect hop against SSRF rules, stripping `Authorization`, `Cookie`, and `Proxy-Authorization` headers across origin boundaries, and treating redirect statuses without a `Location` header as non-2xx HTTP errors (D8, D9, D14, D17, I1, I4).
 - `fetch` rejects clearly binary `Content-Type` responses with a typed error, skips decompression for non-2xx or 0-byte responses, decodes text-based responses as UTF-8, decompresses single-token `gzip`/`x-gzip`/`deflate`/`br` responses (failing explicitly on corrupted payloads), and passes unknown or multi-value `Content-Encoding` values through unchanged (D14, D17, I5).
 - `fetch` returns a Windowed Excerpt (sliced text only) selected by `startIndex` (default `0`) and `maxLength` (default `DEFAULT_LIMIT` = `5000`; `0` = unlimited), returning `""` when `startIndex` is at or beyond the output length (D4, D9, D14, D15).
 - Non-2xx HTTP responses, invalid JSON payloads for `json` format, and pages unparseable by Readability for `readable` format fail explicitly with typed domain errors (D14, D16).
 
 ### YouTube Transcript Fetching
-- An Agent or CLI User can `fetch transcript` for an allowlisted YouTube Target URL with an optional caption language code (default `"en"`) and Window bounds (D3, D4, D7, D12, D20, I3).
+- An Agent or CLI User can `fetch transcript` for an allowlisted YouTube Target URL with an optional caption language code (default `"en"`, matching `/^[a-zA-Z0-9][a-zA-Z0-9-]*$/`) and Window bounds (D3, D4, D7, D12, D20, I3).
 - `fetch transcript` tries local `yt-dlp` first (with `--write-sub`, `--write-auto-sub`, `--` end-of-options sentinel, and `30s` timeout) when present on `PATH` and falls back to direct YouTube watch-page and caption-XML extraction if `yt-dlp` is unavailable or fails, without swallowing validation or SSRF errors and stripping sensitive headers across origin boundaries when fetching caption track URLs (D7, D9, D21, I3, I4).
 - When a YouTube video has captions but none matching the requested language, `fetch transcript` fails explicitly with a typed error listing available language codes (D14, D20).
 - `fetch transcript` extracts `ytInitialPlayerResponse` resiliently (scanning past non-JSON matches and skipping malformed individual track entries), parses `srv1`/`srv3` XML (decoding standard, decimal, case-insensitive hex, and double-encoded HTML entities), and returns a Windowed Excerpt of the Transcript, formatted as a language header followed by timestamped caption lines (D4, D9, D15, D21).
@@ -177,7 +177,7 @@ for an undecided rule and will change with it.
 
 ### D9. Response limits, timeouts, redirects, and cross-origin header stripping
 
-- **Decided (2026-11-25):** Default Windowed Excerpt length is `5000` characters (`DEFAULT_LIMIT`, with `0` meaning unlimited), max Raw Response body size is `10 MB` (`MAX_RESPONSE_BYTES`, enforced on both raw and decompressed streams), request and subprocess timeout is `30s`, maximum redirect hops is `10`, and sensitive headers (`Authorization`, `Cookie`, `Proxy-Authorization`) are stripped on any cross-origin redirect.
+- **Decided (2026-11-25):** Default Windowed Excerpt length is `5000` characters (`DEFAULT_LIMIT`, with `0` meaning unlimited), max Raw Response body size is `10 MB` (`MAX_RESPONSE_BYTES`, enforced on both raw and decompressed streams), request and subprocess timeout is `30s`, maximum redirect hops is `10` (resolving relative `Location` headers against the current URL), and sensitive headers (`Authorization`, `Cookie`, `Proxy-Authorization`) are stripped on any cross-origin redirect.
 
 ### D10. Breaking next major release
 
@@ -221,7 +221,7 @@ for an undecided rule and will change with it.
 
 ### D20. Missing caption language fails explicitly with available languages
 
-- **Decided (2026-11-26):** Caption track selection matches the requested `lang` case-insensitively by exact code first (`en` → `en`), then by regional prefix (`en` → `en-US`, `en-GB`). When a YouTube video has caption tracks but none matches, `fetch transcript` returns a typed error listing the available language codes instead of silently falling back to another language. Resolves U1.
+- **Decided (2026-11-26):** Requested `lang` defaults to `"en"` and must match `/^[a-zA-Z0-9][a-zA-Z0-9-]*$/` (letters, digits, and hyphens starting with an alphanumeric character). Caption track selection matches the requested `lang` case-insensitively by exact code first (`en` → `en`), then by regional prefix (`en` → `en-US`, `en-GB`). When a YouTube video has caption tracks but none matches, `fetch transcript` returns a typed error listing the available language codes instead of silently falling back to another language. Resolves U1.
 
 ### D21. YouTube auto-generated subtitles, resilient extraction, and HTML entity decoding
 
@@ -269,7 +269,7 @@ for an undecided rule and will change with it.
 
 ### D32. Streamable HTTP MCP transport form factor
 
-- **Decided (2026-11-27):** In addition to MCP `stdio` and the local CLI (`D1`), `mcp-fetch-server` supports the MCP `2025-11-25` **Streamable HTTP** transport via `mcp-fetch-server --http [--host <addr>] [--port <n>]` (defaulting to `127.0.0.1:3000` on endpoint `/mcp`, stateless per-request handling, with `Origin` and `Host` header validation to prevent DNS rebinding against localhost). It shares the exact same domain core and enforces identical Operator-only limits and proxy policy (`I6`, `D29`). Legacy HTTP+SSE remains out of scope (`D3`).
+- **Decided (2026-11-27):** In addition to MCP `stdio` and the local CLI (`D1`), `mcp-fetch-server` supports the MCP `2025-11-25` **Streamable HTTP** transport via `mcp-fetch-server --http [--host <addr>] [--port <n>]` (defaulting to `127.0.0.1:3000` on endpoint `/mcp`; `--host` and `--port` (`1..65535`) require `--http`; stateless per-request handling; `Host` and `Origin` header validation prevents DNS rebinding by requiring loopback `Host` on the bound port and loopback `http:`/`https:` `Origin` when bound to `127.0.0.1`, `localhost`, or `::1`, or matching the bound host when bound non-loopback). It shares the exact same domain core and enforces identical Operator-only limits and proxy policy (`I6`, `D29`). Legacy HTTP+SSE remains out of scope (`D3`).
 
 ### D33. Cross-vendor MCP schema compatibility and `2025-11-25` tool annotations
 

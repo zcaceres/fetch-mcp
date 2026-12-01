@@ -43,20 +43,7 @@ integration tests in `src/index.test.ts`.
 
 ## Slices
 
-Each slice is one capability, wired through every part of the system (harness commands, adapter, tests) with a
-scenario that runs it.
-
-### Done
-
-1. **01 — MCP Server Core Wiring & Conformance (Tracer Bullet).** Adds `src/mcp/server.ts` (`listTools`, `dispatchToolCall`, `createMcpServer`), rewires `src/index.ts` onto the shared domain core with fail-fast startup limits (`D29`), updates `src/index.test.ts` for MCP `2025-11-25` conformance (`-32602` invalid cursor & unknown tool, 6 D12 tool names, `D28`/`I6` strict unknown-key refusal, startup env validation, `isError: true` domain errors), and adds `mcp` harness command + scenario. Covers MI-1, MI-2, MI-3, MI-4, MI-5, MI-6.
-   ([spec](specs/01-mcp-server-core-wiring/spec.md), `scenarios/mcp-interface/01-mcp-server-core-wiring.txt`)
-2. **02 — Legacy Retirement, Lint Expansion & v2.0.0 Docs.** Ports unique real-caption fixture tests from `src/YouTubeTranscript.fixture.test.ts` into `src/transcript/fixtures.test.ts`, removes retired legacy files (`Fetcher.ts`, `httpClient.ts`, `ssrf.ts`, `YouTubeTranscript.ts`, `types.ts` and their legacy tests), expands `biome.json` to `src/**`, updates `README.md` for v2.0.0 (`D10`, `D12`), and bumps `package.json` to `2.0.0`. Covers MI-7.
-   ([spec](specs/02-legacy-retirement-and-v2-docs/spec.md))
-3. **03 — MCP Coverage & Doc Polish.** Added `headers` & `start_index` forwarding (`MI-5`), failing origin/transcript `isError: true` coverage (`MI-6`), and explicit `protocolVersion === '2025-11-25'` assertions (`MI-2`) in `src/index.test.ts` and `scenarios/mcp-interface/01-mcp-server-core-wiring.txt`, and aligned `plan.md`, `specs/01`–`02`, and `runbook.md`. Covers MI-2, MI-5, MI-6.
-
-### Next
-
-*(All planned slices for `mcp-interface` are complete.)*
+*(All planned slices for `mcp-interface` are complete; no open slices queued. See [runbook.md](runbook.md) and `scenarios/mcp-interface/` for verification coverage.)*
 
 ## Deferred
 

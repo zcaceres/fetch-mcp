@@ -38,18 +38,7 @@ Reuses `origin`, `dns`, `ytdlp`, and `env` mocks in the harness, plus real Node 
 
 ## Slices
 
-Each slice is one capability, wired through every part of the system (harness commands, adapter functions, tests) with
-a scenario that runs it.
-
-### Done
-
-1. **01 — Streamable HTTP Guards & Core Wiring (Tracer Bullet).** Added pure `src/mcp/http.ts` (`parseServerArgs`, `validateHttpOriginAndHost`, stateless `handleStreamableHttpRequest` over `createMcpServer`), `mcp-http` harness command, unit tests, and scenario. Covers SH-1 (flag parsing), SH-2, SH-3, SH-4, SH-5.
-   ([spec](specs/01-http-guards-and-core-wiring/spec.md), `scenarios/streamable-http/01-http-guards-and-core-wiring.txt`)
-2. **02 — Node HTTP Entrypoint & SDK Client Interop.** Added `startStreamableHttpServer` in `src/mcp/http.ts` using `@modelcontextprotocol/sdk`'s stateless `StreamableHTTPServerTransport`, wired `--http` / `--host` / `--port` in `src/index.ts` (with fail-fast `D29` limits and SIGINT/SIGTERM cleanup), and added real `StreamableHTTPClientTransport` + `Client` interop tests in `src/mcp/http.test.ts`. Covers SH-1 (process exit), SH-6.
-
-### Next
-
-*(All planned slices for `streamable-http` are complete.)*
+*(All planned slices for `streamable-http` are complete; no open slices queued. See [runbook.md](runbook.md) and `scenarios/streamable-http/` for verification coverage.)*
 
 ## Deferred
 

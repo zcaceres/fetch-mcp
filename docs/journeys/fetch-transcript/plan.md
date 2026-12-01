@@ -45,22 +45,7 @@ Every system outside ours is mocked in `src/integrations/<system>/`; world comma
 
 ## Slices
 
-Each slice is one capability, wired through every part of the system (harness commands, verbs, ports, mocks) with
-a scenario that runs it.
-
-### Done
-
-1. **01 — Direct Transcript Extraction (Tracer Bullet).** Adds `src/transcript/` core (`prepareFetchTranscript`, `extractCaptionTracks`, `selectCaptionTrack`, `buildTranscript`, `parseCaptionXml`, `decodeHtmlEntities`, `windowedExcerpt`, `executeFetchTranscript`) and `fetch-transcript` harness command linked to `executeFetch` over existing `origin`/`dns` mocks. Covers FT-1, FT-2, FT-5, FT-6, FT-7, FT-8, FT-9.
-   ([spec](specs/01-direct-transcript-extraction/spec.md), `scenarios/fetch-transcript/01-direct-transcript-extraction.txt`)
-2. **02 — yt-dlp Primary & Fallback.** Adds `src/integrations/ytdlp/mock.ts`, `ytdlp` world commands (`available`, `serve`, `empty`, `fail`, `last-args`), `buildYtDlpArgs`, `CheckHostPort`, and `yt-dlp`-primary with direct fallback in `executeFetchTranscript`, proving validation/SSRF errors are never swallowed (`I2`, `I3`) and `--write-sub`/`--write-auto-sub`/`--` flags are enforced (`D7`, `D21`). Covers FT-3 (core/mock), FT-4.
-   ([spec](specs/02-ytdlp-primary-and-fallback/spec.md), `scenarios/fetch-transcript/02-ytdlp-primary-and-fallback.txt`)
-3. **03 — Real yt-dlp Client & CLI Wiring.** Implements async `src/integrations/ytdlp/client.ts` (`execFile`, `--` sentinel, `D20` `.srv1` language selection, temp dir cleanup, `30s` timeout enforcing D9/FT-3, `MAX_RESPONSE_BYTES` file cap enforcing I5), rewires `mcp-fetch transcript` in `src/cli.ts` off legacy `Fetcher.youtubeTranscript` onto `executeFetchTranscript`, and adds `ytdlp timeout` + `FT-2` `dns fail`/`dns empty` scenario coverage. Covers FT-2, FT-3, FT-6, FT-10.
-   ([spec](specs/03-real-ytdlp-and-cli-wiring/spec.md), `scenarios/fetch-transcript/03-real-ytdlp-and-cli-wiring.txt`)
-4. **04 — Scenario Coverage & Doc Polish.** Added negative `maxLength` and `maxLength: 0` coverage in `scenarios/fetch-transcript/02-ytdlp-primary-and-fallback.txt`, `yt-dlp` credential redaction in `src/integrations/ytdlp/client.ts` (`I7`), and aligned `plan.md`, `specs/01`, and `runbook.md` (quoting URLs for `zsh`). Covers FT-1, FT-4, FT-5, FT-9, I5.
-
-### Next
-
-*(All planned slices for `fetch-transcript` are complete.)*
+*(All planned slices for `fetch-transcript` are complete; no open slices queued. See [runbook.md](runbook.md) and `scenarios/fetch-transcript/` for verification coverage.)*
 
 ## Deferred
 
