@@ -18,7 +18,7 @@ invariants it cites. Scenarios that share an id make up one criterion.
 3. **List Tools.** Server lists the six Terminology-aligned tools with no `proxy` property in any schema and rejects unrecognized pagination cursors with `-32602`.
 4. **Dispatch Tool Calls.** Server rejects unknown tool names with `-32602`, rejects unexpected arguments (including any smuggled `proxy`) with `isError: true`, and routes valid calls through the shared domain core under Operator Proxy Policy and limits.
 5. **Return Tool Result.** Server returns `CallToolResult` with `isError: false` on success and `isError: true` with the typed error text on validation or domain failures.
-6. **Clean v2.0.0 Distribution.** Legacy v1.2.0 modules are retired, Biome covers all of `src/**`, and `README.md`/`package.json` reflect v2.0.0.
+6. **Clean v2 Distribution.** Biome covers all of `src/**`, and `README.md`/`package.json` reflect the v2 tools, subcommands, and env vars.
 
 ## 1. Start & Validate Operator Limits
 
@@ -76,12 +76,12 @@ Scenario: Unknown tool names return JSON-RPC -32602 while argument validation an
   Then mcp-fetch-server returns CallToolResult with isError: true and the typed error text (D14, D28)
 ```
 
-## 6. Clean v2.0.0 Distribution
+## 6. Clean v2 Distribution
 
 ```gherkin
 @MI-7 @D10 @D11 @D12 @D13
-Scenario: Legacy implementation is retired, all of src/ is linted and typechecked, and docs/package reflect v2.0.0
+Scenario: Shared domain core is linted and typechecked across all of src/, and docs/package match v2
   Given the MCP server and CLI both run exclusively on the shared domain core
   When the repository is linted, typechecked, built, and tested
-  Then no retired legacy modules remain, Biome covers all of src/**, README.md documents the v2.0.0 tools/subcommands/env vars, and package.json reports version 2.0.0 (D10, D11, D12, D13)
+  Then Biome covers all of src/**, README.md documents the v2 tools/subcommands/env vars, and package.json reports a v2 release matching dist/cli.js --version (D10, D11, D12, D13)
 ```
