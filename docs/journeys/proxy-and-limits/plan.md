@@ -7,8 +7,6 @@ decisions (D#) and questions (U#) are in [`REQUIREMENTS.md`](../../../REQUIREMEN
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [`REQUIREMENTS.md`](../../../REQUIREMENTS.md): system terminology, D2, D5, D6, D8, D9, D14, D15, D21, D23–D26, I1–I6.
-- [src/policy/](../../../src/policy/), [src/integrations/origin/proxy.ts](../../../src/integrations/origin/proxy.ts), [src/integrations/origin/client.ts](../../../src/integrations/origin/client.ts): Functional DDD proxy policy, real HTTP/CONNECT/SOCKS transport, and Operator limits.
 - GitHub PRs `#44` & `#46`: proxy trust boundary (`I6`) and HTTP/HTTPS/SOCKS + bare `host:port` requirements.
 
 ## Shape
@@ -17,12 +15,12 @@ An **Operator** configures process-level proxy routing (`HTTPS_PROXY`, `HTTP_PRO
 limits (`DEFAULT_LIMIT`, `MAX_RESPONSE_BYTES`) via OS Environment, or a **CLI User** supplies `--proxy`. The pure
 bounded context `src/policy/` parses Operator limits (failing explicitly on invalid values per `D25`), evaluates
 `NO_PROXY`, and resolves the effective **Proxy Policy** (`direct` or validated `http:`/`https:`/`socks4:`/`socks4a:`/
-`socks5:`/`socks5h:` `ProxyUrl`, normalizing bare `host:port` to `http://` per `D23`–`D25`). Callers (harness, CLI,
+`socks5:`/`socks5h:` `ProxyUrl`, normalizing bare `host:port` to `http://` per `D5`, `D24`, `D25`). Callers (harness, CLI,
 and MCP server) link `src/policy/` into `src/fetching/` and `src/transcript/` through port callbacks without
 contexts importing each other. On every hop, local SSRF / YouTube host checks still run (`I1`, `I3`), while active
-proxies skip local DNS resolution and delegate hostname DNS to the proxy (`D8`, `D23`, `D26`). The real HTTP client
+proxies skip local DNS resolution and delegate hostname DNS to the proxy (`D5`, `D8`, `D26`). The real HTTP client
 (`src/integrations/origin/client.ts`) implements zero-dependency HTTP forwarding, HTTPS `CONNECT` tunneling, and
-SOCKS4/4a/5/5h tunneling with credential redaction, `30s` timeouts, and `MAX_RESPONSE_BYTES` caps (`D5`, `D9`, `I5`).
+SOCKS4/4a/5/5h tunneling with credential redaction, `30s` timeouts, and `MAX_RESPONSE_BYTES` caps (`D5`, `D9`, `I5`, `I7`).
 
 ## Contexts, verbs and queries
 

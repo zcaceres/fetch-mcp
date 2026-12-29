@@ -7,10 +7,7 @@ decisions (D#) and questions (U#) are in [`REQUIREMENTS.md`](../../../REQUIREMEN
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [`REQUIREMENTS.md`](../../../REQUIREMENTS.md): system terminology, D1, D2, D6, D10–D14, D24–D29, I1–I6.
-- [src/index.ts](../../../src/index.ts) & [src/index.test.ts](../../../src/index.test.ts): MCP server entrypoint (`stdio` and Streamable HTTP) and stdio conformance tests.
 - GitHub Issues `#49` & `#50`: MCP `2025-11-25` conformance findings (capabilities + `-32602` invalid cursor) and `2026-07-28` deferral.
-- [README.md](../../../README.md) & [package.json](../../../package.json): distribution metadata and public documentation.
 
 ## Shape
 

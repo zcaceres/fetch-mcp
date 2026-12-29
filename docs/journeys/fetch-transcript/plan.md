@@ -7,14 +7,12 @@ decisions (D#) and questions (U#) are in [`REQUIREMENTS.md`](../../../REQUIREMEN
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [`REQUIREMENTS.md`](../../../REQUIREMENTS.md): system terminology, D3, D4, D7–D9, D12, D14, D15, D18–D22, I1–I3, I5.
-- [src/transcript/](../../../src/transcript/), [src/integrations/ytdlp/](../../../src/integrations/ytdlp/), [src/transcript/fixtures.test.ts](../../../src/transcript/fixtures.test.ts): Functional DDD transcript implementation, real `yt-dlp` client, and real caption XML fixtures.
 - GitHub PR `#48`: `yt-dlp` `--` end-of-options sentinel defense-in-depth context.
 
 ## Shape
 
-An **Agent** or **CLI User** submits a **Fetch Request** for a YouTube video **Target URL** with an optional caption
-language code (`lang`, default `"en"`), optional custom headers, and optional **Window** bounds. The `src/transcript/`
+An **Agent** or **CLI User** submits a **Transcript Request** for a YouTube video **Target URL** with an optional
+**Language Code** (`lang`, default `"en"`), optional custom headers, and optional **Window** bounds. The `src/transcript/`
 context validates the URL scheme, YouTube host allowlist (`I3`), safe `lang` pattern, Window bounds, and header
 hygiene before any I/O. It invokes `yt-dlp` first when available (`--write-sub`, `--write-auto-sub`, `--sub-format srv1`,
 `--skip-download`, `--`, `30s` timeout); if `yt-dlp` is unavailable or fails, it falls back to direct extraction by
@@ -31,7 +29,7 @@ Where this journey lives in the code. Contexts never import each other; callers 
 
 | Context | Nouns | Verbs | Queries | Harness commands |
 |---|---|---|---|---|
-| `src/transcript/` | `TargetUrl`, `LanguageCode`, `Window`, `CaptionTrack`, `FetchRequest`, `Transcript`, `WindowedExcerpt`, `TranscriptError` | `prepareFetchTranscript`, `extractCaptionTracks`, `selectCaptionTrack`, `buildTranscript` | `isAllowedYouTubeHost`, `decodeHtmlEntities`, `parseCaptionXml`, `buildYtDlpArgs`, `stripCrossOriginHeaders`, `windowedExcerpt` | `fetch-transcript <url> [--lang <code>] [--start-index N] [--max-length N] [--header K:V]` |
+| `src/transcript/` | `TargetUrl`, `LanguageCode`, `Window`, `CaptionTrack`, `TranscriptRequest`, `Transcript`, `WindowedExcerpt`, `TranscriptError` | `prepareFetchTranscript`, `extractCaptionTracks`, `selectCaptionTrack`, `buildTranscript` | `isAllowedYouTubeHost`, `decodeHtmlEntities`, `parseCaptionXml`, `buildYtDlpArgs`, `stripCrossOriginHeaders`, `windowedExcerpt` | `fetch-transcript <url> [--lang <code>] [--start-index N] [--max-length N] [--header K:V]` |
 
 ## External systems
 

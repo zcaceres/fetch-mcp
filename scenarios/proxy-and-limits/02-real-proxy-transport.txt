@@ -1,7 +1,7 @@
 # Slice 02: Real HTTP, HTTPS CONNECT & SOCKS Proxy Transport
 # Covers PL-9 (protocol support, proxy failure handling, and credential redaction)
 
-# All four SOCKS schemes (socks4, socks4a, socks5, socks5h) delegate hostname DNS to the proxy (PL-9, D8, D23)
+# All four SOCKS schemes (socks4, socks4a, socks5, socks5h) delegate hostname DNS to the proxy (PL-9, D5, D8)
 > dns fail remote.invalid ENOTFOUND
 dns: fail remote.invalid
 
@@ -23,7 +23,7 @@ origin: 200 https://remote.invalid/s4a
 > origin last-proxy https://remote.invalid/s4a
 proxy: socks4a://127.0.0.1:1080
 
-# Proxy failure surfaces typed network error with proxy credentials redacted (PL-9, D14, D23)
+# Proxy failure surfaces typed network error with proxy credentials redacted (PL-9, D5, D14, I7)
 > origin proxy-fail https://remote.invalid/denied CONNECT 407 Proxy Authentication Required
 origin: proxy-fail https://remote.invalid/denied
 

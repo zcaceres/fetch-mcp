@@ -1,7 +1,7 @@
 # Slice 01: Basic HTML Fetch (Tracer Bullet)
 # Covers FW-1, FW-3 (basic), FW-5, FW-10, FW-14
 
-# Happy path: serve HTML from a public origin and fetch unmodified HTML (FW-5, FW-10, D4, D16)
+# Happy path: serve HTML from a public origin and fetch unmodified HTML (FW-5, FW-10, D16)
 > origin serve https://example.com/ 200 <h1>Hello</h1><p>0123456789</p>
 origin: 200 https://example.com/
 
@@ -34,7 +34,7 @@ origin: fail https://example.com/down
 > fetch html https://example.com/down
 error: Network error fetching https://example.com/down: connection reset
 
-# Request validation: malformed URL, unknown format, invalid window bounds (FW-1, D4, D14)
+# Request validation: malformed URL, unknown format, invalid window bounds (FW-1, D14)
 > fetch html not-a-url
 error: Invalid Target URL: "not-a-url"
 
