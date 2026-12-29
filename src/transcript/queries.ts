@@ -135,7 +135,7 @@ export const stripCrossOriginHeaders = (fromUrl: string, toUrl: string, headers:
 };
 
 /**
- * Slices a Transcript into a Windowed Excerpt (D9, D14, D15, D19).
+ * Slices a Transcript into a Windowed Excerpt (D9, D14, D15).
  * Returns sliced text only, with no appended footer or metadata.
  */
 export const windowedExcerpt = (transcript: Transcript, window: Window): WindowedExcerpt => {

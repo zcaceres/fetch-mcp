@@ -182,7 +182,7 @@ describe('real proxy transport (Slice 02, PL-9)', () => {
     }
   });
 
-  it('tunnels HTTP through SOCKS5 and SOCKS5h with ATYP 0x03 remote hostname delegation and optional RFC 1929 auth (D23)', async () => {
+  it('tunnels HTTP through SOCKS5 and SOCKS5h with ATYP 0x03 remote hostname delegation and optional RFC 1929 auth (D5)', async () => {
     const observedDomains: string[] = [];
 
     const createSocks5Server = (requiredCreds?: readonly [string, string]) =>
@@ -301,7 +301,7 @@ describe('real proxy transport (Slice 02, PL-9)', () => {
     }
   });
 
-  it('tunnels HTTP through SOCKS4 and SOCKS4a using 0.0.0.1 + domain name extension (D23)', async () => {
+  it('tunnels HTTP through SOCKS4 and SOCKS4a using 0.0.0.1 + domain name extension (D5)', async () => {
     const seen: Array<{ readonly userid: string; readonly domain: string }> = [];
 
     const socks4 = await listenTcp((client) => {
@@ -407,7 +407,7 @@ describe('real proxy transport (Slice 02, PL-9)', () => {
     expect(auth).toBe(`Basic ${Buffer.from('user:100%pass').toString('base64')}`);
   });
 
-  it('enforces a single shared timeoutMs deadline across proxy tunnel setup and TLS/HTTP stages (PL-9, D9, D23)', async () => {
+  it('enforces a single shared timeoutMs deadline across proxy tunnel setup and TLS/HTTP stages (PL-9, D5, D9)', async () => {
     const slowConnectThenStallTls = await listenTcp((socket) => {
       let buf = Buffer.alloc(0);
       const onData = (chunk: Buffer) => {

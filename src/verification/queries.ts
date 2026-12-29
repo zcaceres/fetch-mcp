@@ -164,7 +164,7 @@ export const validateVendorSchemas = (tools: readonly VendorToolSchemaInput[]): 
 
 /**
  * Strips sensitive headers (`Authorization`, `Cookie`, `Set-Cookie`, `Proxy-Authorization`, `X-Api-Key`)
- * and redacts URL credentials across every exchange in a Cassette (D31, D34, D35, I7).
+ * and redacts URL credentials across every exchange in a Cassette (D34, I7).
  */
 export const redactCassette = (cassette: Cassette): Cassette => ({
   ...cassette,
@@ -184,7 +184,7 @@ export const redactCassette = (cassette: Cassette): Cassette => ({
 });
 
 /**
- * Evaluates resilient structural Output Checks against a cell's outcome (D34, D35).
+ * Evaluates resilient structural Output Checks against a cell's outcome (D34).
  * Returns an empty list when every check passes, or one human-readable message per failed check.
  */
 export const evaluateOutputChecks = (outcome: CellOutcome, checks: readonly OutputCheck[]): readonly string[] => {
@@ -264,7 +264,7 @@ export const classifyCellStatus = (
 
 /**
  * Verifies exact `ok` and output text parity across CLI, MCP stdio, and MCP Streamable HTTP
- * for deterministic offline Cassette replay (LV-5, D1, D32, D34, D35).
+ * for deterministic offline Cassette replay (LV-5, D1, D32, D34).
  */
 export const checkFormFactorParity = (outcomes: Readonly<Record<FormFactor, CellOutcome>>): readonly string[] => {
   const failures: string[] = [];
@@ -306,7 +306,7 @@ const statusLabel = (status: CellStatus): 'PASS' | 'FAIL' | 'SKIP' => {
 };
 
 /**
- * Summarizes individual verification cells into a derived Verification Report (D30, D34, D35).
+ * Summarizes individual verification cells into a derived Verification Report (D34).
  */
 export const verificationReport = (
   mode: 'replay' | 'live',
@@ -345,7 +345,7 @@ export const verificationReport = (
 };
 
 /**
- * Formats a concise human-readable Verification Report table for terminal/agent inspection (D34, D35).
+ * Formats a concise human-readable Verification Report table for terminal/agent inspection (D34).
  */
 export const formatVerificationReport = (report: VerificationReport): string => {
   const lines: string[] = [

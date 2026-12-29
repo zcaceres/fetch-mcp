@@ -27,7 +27,7 @@ export type RawTranscriptInput = {
   readonly maxLength?: number;
 };
 
-export type FetchRequest = {
+export type TranscriptRequest = {
   readonly url: TargetUrl;
   readonly lang: LanguageCode;
   readonly headers: Headers;

@@ -62,7 +62,7 @@ export const executeFetch = async (
     let pinnedIps: readonly ResolvedIp[];
 
     if (proxyUrl !== undefined) {
-      // Delegated hostname DNS to proxy per D8/D23; local URL & reserved-IP literal SSRF validation already ran.
+      // Delegated hostname DNS to proxy per D5/D8; local URL & reserved-IP literal SSRF validation already ran.
       pinnedIps = [];
     } else if (isIpLiteral(host)) {
       pinnedIps = [ResolvedIp(host)];

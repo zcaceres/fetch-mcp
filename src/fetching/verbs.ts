@@ -5,7 +5,6 @@ import TurndownService from 'turndown';
 import { err, ok, type Result } from '../shared/result.ts';
 import {
   type FetchError,
-  type FetchRequest,
   type Headers,
   type RawFetchInput,
   type RawResponse,
@@ -14,6 +13,7 @@ import {
   ResolvedIp,
   TargetUrl,
   WEB_FORMATS,
+  type WebFetchRequest,
   type WebFormat,
 } from './nouns.ts';
 import {
@@ -105,12 +105,12 @@ const validateParsedUrl = (parsed: URL): Result<TargetUrl, FetchError> => {
 };
 
 /**
- * Validates a raw Fetch Request against Format, Window bounds, and Target URL rules (D4, D8, D9, D14, I1).
+ * Validates a raw Web Fetch Request against Format, Window bounds, and Target URL rules (D8, D9, D14, I1).
  */
 export const prepareFetch = (
   input: RawFetchInput,
   defaultLimit: number = DEFAULT_LIMIT,
-): Result<FetchRequest, FetchError> => {
+): Result<WebFetchRequest, FetchError> => {
   if (!isWebFormat(input.format)) {
     return err({ kind: 'invalid_request', message: `Unsupported Format: "${input.format}"` });
   }
@@ -320,9 +320,12 @@ export const decodeResponseBody = (
 };
 
 /**
- * Evaluates a Raw Response for a Fetch Request and produces Rendered Output (D14, D16, D17).
+ * Evaluates a Raw Response for a Web Fetch Request and produces Rendered Output (D14, D16, D17).
  */
-export const evaluateResponse = (request: FetchRequest, response: RawResponse): Result<RenderedOutput, FetchError> => {
+export const evaluateResponse = (
+  request: WebFetchRequest,
+  response: RawResponse,
+): Result<RenderedOutput, FetchError> => {
   if (response.status < 200 || response.status >= 300) {
     return err({
       kind: 'http_error',

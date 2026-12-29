@@ -2,13 +2,13 @@ import { z } from 'zod';
 import { err, ok, type Result } from '../shared/result.ts';
 import {
   type CaptionTrack,
-  type FetchRequest,
   type Headers,
   LanguageCode,
   type RawTranscriptInput,
   TargetUrl,
   Transcript,
   type TranscriptError,
+  type TranscriptRequest,
 } from './nouns.ts';
 import { isAllowedYouTubeHost, parseCaptionXml } from './queries.ts';
 
@@ -65,13 +65,13 @@ const validateHeaders = (rawHeaders: Headers | undefined): Result<Headers, Trans
 };
 
 /**
- * Validates a YouTube transcript Fetch Request against URL allowlist, lang code, Window bounds,
- * and CR/LF header rules before any subprocess or network I/O (D4, D8, D9, D14, D18, D19, I1, I3).
+ * Validates a Transcript Request against URL allowlist, Language Code, Window bounds,
+ * and CR/LF header rules before any subprocess or network I/O (D8, D9, D14, D18, I1, I3).
  */
 export const prepareFetchTranscript = (
   input: RawTranscriptInput,
   defaultLimit: number = DEFAULT_TRANSCRIPT_LIMIT,
-): Result<FetchRequest, TranscriptError> => {
+): Result<TranscriptRequest, TranscriptError> => {
   let parsed: URL;
   try {
     parsed = new URL(input.url);
@@ -257,7 +257,7 @@ export const selectCaptionTrack = (
 };
 
 /**
- * Parses `srv1`/`srv3` caption XML and formats a Transcript with language header and timestamps (D4, D21, D22).
+ * Parses `srv1`/`srv3` caption XML and formats a Transcript with language header and timestamps (D21, D22).
  */
 export const buildTranscript = (xml: string, lang: string, langName: string): Result<Transcript, TranscriptError> => {
   const lines = parseCaptionXml(xml);

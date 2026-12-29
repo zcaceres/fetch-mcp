@@ -62,7 +62,7 @@ export const parseOperatorLimits = (env: EnvMap): Result<OperatorLimits, PolicyE
 
 /**
  * Resolves effective Proxy Policy for `targetUrl` from optional CLI `--proxy` (bypassing `NO_PROXY`)
- * or Operator environment variables honoring `NO_PROXY`/`no_proxy` (D5, D23, D24, D25).
+ * or Operator environment variables honoring `NO_PROXY`/`no_proxy` (D5, D24, D25).
  */
 export const resolveProxyPolicy = (
   targetUrl: string,

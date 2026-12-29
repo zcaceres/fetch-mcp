@@ -112,7 +112,7 @@ const auditListedTools = (tools: readonly unknown[]): readonly string[] => {
 };
 
 /**
- * Runs one Live Sample against the unmodified built `dist/cli.js` binary under Node.js (D1, D34, D35).
+ * Runs one Live Sample against the unmodified built `dist/cli.js` binary under Node.js (D1, D34).
  */
 export const runCliSample = (
   sample: LiveSample,

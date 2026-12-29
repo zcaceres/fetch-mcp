@@ -171,7 +171,7 @@ const openProxyTunnelIfNeeded = async (
 };
 
 /**
- * Real IP-pinned HTTP(S) GET port implementing `HttpGetPort` (D5, D8, D9, D18, D23, I2, I5).
+ * Real IP-pinned HTTP(S) GET port implementing `HttpGetPort` (D5, D8, D9, D18, I2, I5).
  * Pins direct connections strictly to `pinnedIps`; routes proxied connections through HTTP, HTTPS CONNECT,
  * or SOCKS4/4a/5/5h tunnels with credential-redacted error reporting.
  */
