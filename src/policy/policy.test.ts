@@ -98,7 +98,7 @@ describe('policy domain (Slice 01)', () => {
     });
   });
 
-  describe('redactProxyUrl (D31, I7)', () => {
+  describe('redactProxyUrl (I7)', () => {
     it('strips credentials from valid and malformed proxy URLs', () => {
       expect(redactProxyUrl('https://user:secret@proxy.internal:8443/')).toBe('https://proxy.internal:8443/');
       expect(redactProxyUrl('socks5://alice:p%40ss@127.0.0.1:1080')).toBe('socks5://127.0.0.1:1080');
@@ -118,7 +118,7 @@ describe('policy domain (Slice 01)', () => {
     });
   });
 
-  describe('resolveProxyPolicy (PL-3, PL-4, PL-5, D5, D23, D24, D25)', () => {
+  describe('resolveProxyPolicy (PL-3, PL-4, PL-5, D5, D24, D25)', () => {
     it('returns direct when no proxy is configured', () => {
       expect(resolveProxyPolicy('https://example.com', {})).toEqual({
         ok: true,
@@ -163,7 +163,7 @@ describe('policy domain (Slice 01)', () => {
       });
     });
 
-    it('supports all SOCKS4/4a/5/5h schemes (D23)', () => {
+    it('supports all SOCKS4/4a/5/5h schemes (D5)', () => {
       for (const proto of ['socks4:', 'socks4a:', 'socks5:', 'socks5h:'] as const) {
         const res = resolveProxyPolicy('https://example.com', {}, `${proto}//127.0.0.1:1080`);
         expect(res).toEqual({

@@ -256,7 +256,7 @@ exit 0`,
     }
   });
 
-  it('redacts proxy credentials from yt-dlp error messages and stderr (I7, D31)', async () => {
+  it('redacts proxy credentials from yt-dlp error messages and stderr (I7)', async () => {
     const silentFailStub = makeScript('ytdlp-silent-fail.sh', 'exit 1');
     const stderrFailStub = makeScript(
       'ytdlp-stderr-fail.sh',

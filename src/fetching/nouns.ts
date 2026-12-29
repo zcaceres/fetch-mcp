@@ -16,7 +16,7 @@ export type Window = {
   readonly maxLength: number;
 };
 
-export type FetchRequest = {
+export type WebFetchRequest = {
   readonly url: TargetUrl;
   readonly format: WebFormat;
   readonly headers: Headers;

@@ -75,7 +75,7 @@ describe('verification domain — Slice 01 (LV-1, D33, I6)', () => {
   });
 });
 
-describe('verification domain — Slice 02 (LV-2, LV-6, D31, D34, D35, I7)', () => {
+describe('verification domain — Slice 02 (LV-2, LV-6, D34, I7)', () => {
   const sampleCassette: Cassette = {
     version: 1,
     sampleId: 'example-article',
@@ -103,7 +103,7 @@ describe('verification domain — Slice 02 (LV-2, LV-6, D31, D34, D35, I7)', () 
     expect(parseCassette({ version: 2, sampleId: '', exchanges: [] }).ok).toBe(false);
   });
 
-  it('redacts sensitive headers and URL credentials (including malformed /, ?, # passwords) while preserving relative Location paths containing @ (D31, I7)', () => {
+  it('redacts sensitive headers and URL credentials (including malformed /, ?, # passwords) while preserving relative Location paths containing @ (I7)', () => {
     const clean = redactCassette(sampleCassette);
     expect(clean.exchanges[0]?.url).toBe('https://example.com/article');
     expect(clean.exchanges[0]?.headers).toEqual({
@@ -154,7 +154,7 @@ describe('verification domain — Slice 02 (LV-2, LV-6, D31, D34, D35, I7)', () 
     expect(withEdgeLocations.exchanges[3]?.headers.location).toBe('//<redacted>@bad host');
   });
 
-  it('refuses to overwrite an existing valid cassette on live failure and redacts on success (D34, D35, I7)', () => {
+  it('refuses to overwrite an existing valid cassette on live failure and redacts on success (D34, I7)', () => {
     const refused = updateCassette(sampleCassette, sampleCassette, false);
     expect(refused).toEqual({
       ok: false,
@@ -169,7 +169,7 @@ describe('verification domain — Slice 02 (LV-2, LV-6, D31, D34, D35, I7)', () 
     }
   });
 
-  it('evaluates resilient Output Checks across success and refusal outcomes (D34, D35)', () => {
+  it('evaluates resilient Output Checks across success and refusal outcomes (D34)', () => {
     expect(
       evaluateOutputChecks({ ok: true, output: '{"ok":true,"title":"Hello"}' }, [
         { kind: 'expect_ok' },
@@ -203,7 +203,7 @@ describe('verification domain — Slice 02 (LV-2, LV-6, D31, D34, D35, I7)', () 
     expect(classifyCellStatus('replay', true, false, ['expected success'])).toBe('fail');
   });
 
-  it('summarizes pass, fail, and skipped_env counts into a Verification Report (D34, D35)', () => {
+  it('summarizes pass, fail, and skipped_env counts into a Verification Report (D34)', () => {
     const report = verificationReport(
       'live',
       [

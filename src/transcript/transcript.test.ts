@@ -34,7 +34,7 @@ describe('transcript domain (Slice 01)', () => {
   });
 
   describe('prepareFetchTranscript', () => {
-    it('accepts a valid YouTube URL with defaults (D4, D9, I3)', () => {
+    it('accepts a valid YouTube URL with defaults (D9, I3)', () => {
       const result = prepareFetchTranscript({ url: 'https://www.youtube.com/watch?v=abc123' });
       expect(result).toEqual({
         ok: true,
@@ -227,7 +227,7 @@ describe('transcript domain (Slice 01)', () => {
   });
 
   describe('buildTranscript & windowedExcerpt', () => {
-    it('formats Transcript with language header and timestamps (D4, D21)', () => {
+    it('formats Transcript with language header and timestamps (D21)', () => {
       const res = buildTranscript('<transcript><text start="0" dur="2">Hi</text></transcript>', 'en', 'English');
       expect(res).toEqual({
         ok: true,

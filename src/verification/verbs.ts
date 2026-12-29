@@ -19,7 +19,7 @@ const CassetteSchema = z.object({
 });
 
 /**
- * Parses and validates a raw JSON object into a typed wire-level Cassette (D34, D35).
+ * Parses and validates a raw JSON object into a typed wire-level Cassette (D34).
  */
 export const parseCassette = (raw: unknown): Result<Cassette, string> => {
   const parsed = CassetteSchema.safeParse(raw);
@@ -33,7 +33,7 @@ export const parseCassette = (raw: unknown): Result<Cassette, string> => {
 
 /**
  * Guards Cassette persistence during live refresh: refuses to overwrite any existing valid Cassette
- * when verification fails, and always redacts secrets before returning a writable Cassette (D31, D34, D35, I7).
+ * when verification fails, and always redacts secrets before returning a writable Cassette (D34, I7).
  */
 export const updateCassette = (
   existing: Cassette | undefined,

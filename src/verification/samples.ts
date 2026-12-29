@@ -1,7 +1,7 @@
 import type { LiveSample } from './nouns.ts';
 
 /**
- * Curated real-internet Live Samples spanning all four categories (D34, D35, LV-4):
+ * Curated real-internet Live Samples spanning all four categories (D34, LV-4):
  * 1. HTML article / Readability & Markdown/docs
  * 2. Public JSON & compressed/redirected/non-ASCII UTF-8
  * 3. Real refusal cases (HTTP 404, binary image/png, SSRF private IP)

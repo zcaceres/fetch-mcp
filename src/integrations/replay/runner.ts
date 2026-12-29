@@ -145,7 +145,7 @@ export const recordLiveExchangeChain = async (
 /**
  * Records all wire-level exchanges required to replay a Live Sample offline, including both the
  * watch-page exchange chain and the matched caption-track XML (`&fmt=srv1`) chain for `fetch_transcript`
- * samples (D7, D20, D34, D35, I4).
+ * samples (D7, D20, D34, I4).
  */
 export const recordLiveSampleExchanges = async (
   sample: LiveSample,
@@ -210,7 +210,7 @@ export type RunMatrixOptions = {
 
 /**
  * Executes the 3-Form-Factor verification matrix (`cli`, `mcp-stdio`, `mcp-http`) against
- * either offline local replay Cassettes or the live internet (D1, D32, D33, D34, D35).
+ * either offline local replay Cassettes or the live internet (D1, D32, D33, D34).
  */
 export const runVerificationMatrix = async (options: RunMatrixOptions): Promise<VerificationReport> => {
   const samples = options.samples ?? LIVE_SAMPLES;

@@ -89,7 +89,7 @@ export const isNoProxyMatch = (targetUrl: URL, noProxy: string | undefined): boo
 
 /**
  * Removes username/password credentials from valid and malformed proxy URL strings so secrets never appear
- * in errors or logs (D31, I7).
+ * in errors or logs (I7).
  */
 export const redactProxyUrl = (proxyUrl: string): string => {
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(proxyUrl)) {

@@ -199,7 +199,7 @@ export const stripCrossOriginHeaders = (headers: Headers): Headers => {
 };
 
 /**
- * Slices Rendered Output into a Windowed Excerpt (D4, D9, D14, D15).
+ * Slices Rendered Output into a Windowed Excerpt (D9, D14, D15).
  * Returns sliced text only, with no appended footer or metadata.
  */
 export const windowedExcerpt = (output: RenderedOutput, window: Window): WindowedExcerpt => {

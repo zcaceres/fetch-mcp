@@ -152,7 +152,7 @@ export const openHttpConnectTunnel = (
 
 /**
  * Opens a SOCKS4 / SOCKS4a tunnel to `targetUrl`, using SOCKS4a domain extension (`0.0.0.1` + hostname)
- * for hostnames per D8 and D23.
+ * for hostnames per D5 and D8.
  */
 export const openSocks4Tunnel = (
   proxyUrl: URL,
@@ -240,7 +240,7 @@ export const openSocks4Tunnel = (
 
 /**
  * Opens a SOCKS5 / SOCKS5h tunnel (RFC 1928 + RFC 1929 optional auth), always sending ATYP `0x03`
- * domain name for hostnames so DNS resolution is delegated to the proxy per D8 and D23.
+ * domain name for hostnames so DNS resolution is delegated to the proxy per D5 and D8.
  */
 export const openSocks5Tunnel = (
   proxyUrl: URL,

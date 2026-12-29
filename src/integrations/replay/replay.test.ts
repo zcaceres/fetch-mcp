@@ -8,7 +8,7 @@ import { recordLiveExchangeChain, recordLiveSampleExchanges, runVerificationMatr
 
 const REPO_ROOT = path.resolve(import.meta.dir, '../../..');
 
-describe('offline multi-form-factor cassette replay matrix (LV-3, LV-4, LV-5, D32, D33, D34, D35)', () => {
+describe('offline multi-form-factor cassette replay matrix (LV-3, LV-4, LV-5, D32, D33, D34)', () => {
   beforeAll(() => {
     execFileSync('bun', ['run', 'build'], { cwd: REPO_ROOT, stdio: 'ignore' });
   });
