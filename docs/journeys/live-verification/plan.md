@@ -7,17 +7,15 @@ decisions (D#) and questions (U#) are in [`REQUIREMENTS.md`](../../../REQUIREMEN
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [`REQUIREMENTS.md`](../../../REQUIREMENTS.md): system terminology, D1, D3, D12–D14, D27, D28, D30–D35, I1–I7.
 - Anthropic / MCP `2025-11-25` server specification & `@modelcontextprotocol/inspector` docs, Google Gemini CLI MCP docs, and OpenAI Responses API / Agents SDK MCP docs (reviewed 2026-11-27).
 - GitHub repository issues & PRs (`zcaceres/fetch-mcp`): real-world user failure reports (international pages, Readability/Markdown edge cases, live YouTube transcripts, Node/jsdom bundling, MCP client capability probing).
-- [src/transcript/fixtures.test.ts](../../../src/transcript/fixtures.test.ts): existing real YouTube `jNQXAC9IVRw` caption fixtures.
 
 ## Shape
 
 An **Agent** or **Operator** verifies `fetch-mcp` end to end without brittle mocks or flaky CI:
 1. A pure bounded context `src/verification/` defines **Cassette**, **Form Factor**, **Live Sample**, **Output Check**,
-   and **Verification Report** *(derived)* (`D35`), cross-vendor MCP conformance checks (Anthropic, Gemini, OpenAI rules
-   per `D28`, `D33`), secret redaction (`D31`, `I7`), resilient **Output Checks**, and report summarization
+   and **Verification Report** *(derived)*, cross-vendor MCP conformance checks (Anthropic, Gemini, OpenAI rules
+   per `D28`, `D33`), secret redaction (`I7`), resilient **Output Checks**, and report summarization
    (`pass` / `fail` / `skipped_env` per **Live Sample** × **Form Factor**).
 2. A local HTTPS `CONNECT` replay proxy (`src/integrations/replay/`) generates an ephemeral CA (`NODE_EXTRA_CA_CERTS`)
    and replays wire-level **Cassettes** from `fixtures/cassettes/` through unmodified built `dist/` binaries via
@@ -25,7 +23,18 @@ An **Agent** or **Operator** verifies `fetch-mcp` end to end without brittle moc
 3. An on-demand runner (`bun run verify:replay` for offline cassette replay; `bun run verify:live` / `--record` for live
    internet checks & safe cassette refreshes) drives all three **Form Factors** (`dist/cli.js`, `dist/index.js` stdio,
    `dist/index.js --http` Streamable HTTP), never overwrites valid **Cassettes** on live failure, and prints the
-   structured **Verification Report** JSON plus a human-readable summary (`D34`, `D35`).
+   structured **Verification Report** JSON plus a human-readable summary (`D34`).
+
+## Verification tooling vocabulary
+
+These terms are scoped to the `live-verification` harness (`src/verification/`) rather than the core fetching Terminology in [`REQUIREMENTS.md`](../../../REQUIREMENTS.md):
+
+- **Cassette:** a versioned, secret-redacted wire-level HTTP/YouTube recording (status, headers, raw bytes per hop) captured from a real-internet **Live Sample** for deterministic offline replay across all supported **Form Factors** (D34, I7).
+- **Live Sample:** a curated real-world URL paired with the tool or subcommand to invoke on it, its **Output Checks**, and its optional **Cassette** (D34).
+- **Output Check:** a structural assertion evaluated against a **Live Sample** outcome (such as success or error status, minimum length, required or forbidden substrings, prefix, or valid JSON) (D34).
+- **Verification Report** *(derived)*: the `pass` / `fail` / `skipped_env` matrix and totals computed across every **Live Sample** × **Form Factor** (D34).
+- **parse cassette:** parse and validate raw JSON into a typed **Cassette**, failing explicitly on schema mismatch (D34).
+- **update cassette:** redact secrets from a recorded **Cassette** and refuse to overwrite an existing valid **Cassette** when live verification fails (D34, I7).
 
 ## Contexts, verbs and queries
 

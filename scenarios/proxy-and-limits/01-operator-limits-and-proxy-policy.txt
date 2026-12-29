@@ -76,7 +76,7 @@ proxy: http://127.0.0.1:8080/
 > origin last-proxy https://example.com/https-page
 proxy: https://proxy.internal:8443/
 
-# NO_PROXY bypasses Operator env proxies, while explicit CLI --proxy overrides NO_PROXY and supports SOCKS5 (PL-4, D6, D23, D24)
+# NO_PROXY bypasses Operator env proxies, while explicit CLI --proxy overrides NO_PROXY and supports SOCKS5 (PL-4, D5, D6, D24)
 > env set NO_PROXY .example.com
 env: NO_PROXY=.example.com
 
@@ -120,7 +120,7 @@ dns: example.com -> 93.184.216.34
 > origin last-proxy https://example.com/apex-direct
 proxy: direct
 
-# Unsupported, bare-without-port, or malformed proxy URLs fail explicitly without falling back or leaking credentials (PL-5, D14, D23, D24, D25, D31, I7)
+# Unsupported, bare-without-port, or malformed proxy URLs fail explicitly without falling back or leaking credentials (PL-5, D5, D14, D24, D25, I7)
 > env clear
 env: cleared
 
@@ -151,7 +151,7 @@ error: Invalid proxy URL: "http://<redacted>@bad host:8080"
 > env clear
 env: cleared
 
-# Per-hop redirect re-evaluates Proxy Policy, and proxied fetch delegates public DNS while blocking private IPs locally (PL-6, PL-7, D8, D23, D24, I1)
+# Per-hop redirect re-evaluates Proxy Policy, and proxied fetch delegates public DNS while blocking private IPs locally (PL-6, PL-7, D5, D8, D24, I1)
 > env set ALL_PROXY socks5h://127.0.0.1:1080
 env: ALL_PROXY=socks5h://127.0.0.1:1080
 

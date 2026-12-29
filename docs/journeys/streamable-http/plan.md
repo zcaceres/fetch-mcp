@@ -7,8 +7,6 @@ decisions (D#) and questions (U#) are in [`REQUIREMENTS.md`](../../../REQUIREMEN
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [`REQUIREMENTS.md`](../../../REQUIREMENTS.md): system terminology, D1, D3, D12–D14, D24–D29, D31–D33, I1–I7.
-- [src/mcp/server.ts](../../../src/mcp/server.ts) & [src/index.ts](../../../src/index.ts): shared MCP tool definitions, dispatch logic, and `stdio` entrypoint.
 - Anthropic MCP `2025-11-25` Streamable HTTP spec, Google Gemini CLI MCP docs, and OpenAI Agents SDK (`MCPServerStreamableHttp`) docs (reviewed 2026-11-27).
 
 ## Shape
